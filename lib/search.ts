@@ -1,3 +1,4 @@
+import { env } from "./env";
 export interface SearchHit {
   url: string;
   title: string;
@@ -6,7 +7,7 @@ export interface SearchHit {
 }
 
 export async function tavilySearch(query: string, maxResults = 5): Promise<SearchHit[]> {
-  const key = process.env.TAVILY_API_KEY;
+  const key = env("TAVILY_API_KEY");
   if (!key) throw new Error("TAVILY_API_KEY missing");
   const res = await fetch("https://api.tavily.com/search", {
     method: "POST",
@@ -30,7 +31,7 @@ export interface PageText {
 }
 
 export async function extractPages(urls: string[]): Promise<PageText[]> {
-  const key = process.env.TAVILY_API_KEY;
+  const key = env("TAVILY_API_KEY");
   const out: PageText[] = [];
   const missing = new Set(urls);
   if (key && urls.length) {

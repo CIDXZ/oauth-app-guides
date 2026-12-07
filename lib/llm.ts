@@ -1,3 +1,4 @@
+import { env } from "./env";
 // Groq free tier: each model has its own 8k tokens/min budget, so calls rotate
 // across models and fall over to the next one on a 429.
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -24,7 +25,7 @@ export async function chatJson<T>(opts: {
   size: "small" | "large";
   maxTokens?: number;
 }): Promise<LlmResult<T>> {
-  const key = process.env.GROQ_API_KEY;
+  const key = env("GROQ_API_KEY");
   if (!key) throw new Error("GROQ_API_KEY missing");
   const pool = MODELS[opts.size];
   const start = opts.size === "small" ? rr++ % pool.length : 0;

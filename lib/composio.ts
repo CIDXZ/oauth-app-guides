@@ -1,4 +1,5 @@
 import type { ComposioInfo } from "./types";
+import { env } from "./env";
 
 const BASE = "https://backend.composio.dev/api/v3.1";
 
@@ -22,7 +23,7 @@ interface ToolkitDetail {
 }
 
 async function get<T>(path: string): Promise<T | null> {
-  const key = process.env.COMPOSIO_API_KEY;
+  const key = env("COMPOSIO_API_KEY");
   if (!key) return null;
   try {
     const res = await fetch(BASE + path, {
