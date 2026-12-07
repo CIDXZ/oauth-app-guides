@@ -1,0 +1,568 @@
+{
+  "slug": "github",
+  "appName": "GitHub",
+  "input": "GitHub",
+  "mode": "library",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "summary": "Register a GitHub OAuth app, configure exact HTTPS redirect URIs, and obtain a client ID/secret. No review step, so the app works immediately once the redirects and scopes are correct.",
+  "composio": {
+    "found": true,
+    "slug": "github",
+    "name": "GitHub",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "authModes": [
+      "OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "managedScopes": [
+      "repo",
+      "user",
+      "gist",
+      "notifications",
+      "project",
+      "workflow",
+      "codespace"
+    ],
+    "docsUrl": "https://docs.github.com/en/rest?apiVersion=2022-11-28",
+    "logo": "https://logos.composio.dev/api/github"
+  },
+  "needOwnApp": {
+    "verdict": "Not to get started. Composio already has a managed OAuth app for GitHub, so your users can connect today. Register your own app when any of these apply:",
+    "reasons": [
+      "You want your own app name and logo on the OAuth consent screen.",
+      "You need scopes the managed app does not request.",
+      "You are hitting rate limits on the shared managed app.",
+      "You need faster polling triggers.",
+      "You connect to a custom or self hosted instance of the app."
+    ]
+  },
+  "difficulty": {
+    "level": "Easy",
+    "why": [
+      "No review, verification, or partner step was found in the sources. Self serve registration."
+    ]
+  },
+  "time": {
+    "handsOn": "10 to 20 minutes",
+    "approvalWait": "none, usable right away",
+    "waitEvidence": "sourced",
+    "basis": "No source mentions a review step."
+  },
+  "blockers": [
+    {
+      "text": "Redirect URI must be HTTPS and exactly match a registered callback URL",
+      "factIds": [
+        "F1",
+        "F5",
+        "F14"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Mismatched redirect_uri will cause an error redirect",
+      "factIds": [
+        "F18"
+      ],
+      "evidence": "uncertain"
+    },
+    {
+      "text": "Missing required scopes will limit token permissions to public read only",
+      "factIds": [
+        "F7"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "If the OAuth app is suspended, redirects return an error",
+      "factIds": [
+        "F10"
+      ],
+      "evidence": "uncertain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Log in to GitHub and enable 2FA if required",
+      "detail": "You must use your own credentials to access the account settings.",
+      "who": "you",
+      "factIds": [
+        "F4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Navigate to Settings → Developer settings → OAuth Apps",
+      "detail": "Both the agent can locate the page and you confirm the navigation.",
+      "who": "both",
+      "factIds": [
+        "F12"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Create a new OAuth App",
+      "detail": "Fill in the app name, homepage URL, and an HTTPS Authorization callback URL.",
+      "who": "you",
+      "factIds": [
+        "F4",
+        "F1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Add Composio’s callback URL to allowed redirects",
+      "detail": "Enter https://backend.composio.dev/api/v1/auth-apps/add as an additional redirect URI.",
+      "who": "you",
+      "factIds": [
+        "F19"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Save the app to receive a Client ID and Client Secret",
+      "detail": "These credentials are shown once and must be stored securely.",
+      "who": "you",
+      "factIds": [
+        "F13"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Define the required scopes as a space‑delimited list",
+      "detail": "E.g., \"repo\" for read/write repository access; if omitted the token only has public read access.",
+      "who": "you",
+      "factIds": [
+        "F3",
+        "F7",
+        "F8"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Test the OAuth flow with the agent",
+      "detail": "The agent initiates authorization, receives the redirect, and exchanges the code for a token.",
+      "who": "agent",
+      "factIds": [
+        "F2",
+        "F5",
+        "F15"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Verify the token works for the intended API calls",
+      "detail": "Make a simple API request (e.g., list repositories) to confirm permissions.",
+      "who": "agent",
+      "factIds": [
+        "F8"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Deploy the app to production",
+      "detail": "Once the test succeeds, use the same client ID/secret in your live environment.",
+      "who": "you",
+      "factIds": [],
+      "evidence": "uncertain"
+    }
+  ],
+  "nuances": [
+    {
+      "text": "An OAuth app can have up to 10 callback URLs.",
+      "factIds": [
+        "H1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Organizations can restrict OAuth app access, so an org owner may have to approve your app before it can read that org's data.",
+      "factIds": [
+        "H2"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "From 5 January 2027, new GitHub Apps and OAuth apps on GitHub.com only get expiring user access tokens, so plan for refresh tokens.",
+      "factIds": [
+        "H3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "A user or organization can own up to 100 OAuth apps.",
+      "factIds": [
+        "H4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Redirect URI host, port, and path must exactly match the registered callback; path can be a subdirectory",
+      "factIds": [
+        "F14"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "If redirect_uri is omitted, GitHub uses the first configured callback URL",
+      "factIds": [
+        "F2",
+        "F15"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Scope list delimiter is reported as space‑delimited (F3,F6) but also as comma‑separated (F16)",
+      "factIds": [
+        "F3",
+        "F6",
+        "F16"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "The `repo` scope grants both read and write access to public and private repositories",
+      "factIds": [
+        "F8",
+        "F17"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "GitHub redirects with an error if the user rejects access, using the same callback URL",
+      "factIds": [
+        "F11"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "No review or verification step is required for GitHub OAuth apps",
+      "factIds": [],
+      "evidence": "uncertain"
+    }
+  ],
+  "agentCan": [
+    "Locate the OAuth Apps settings page",
+    "Fill in the app registration form fields",
+    "Add Composio’s callback URL to the redirect list",
+    "Initiate and handle the OAuth authorization flow",
+    "Test API calls with the obtained token"
+  ],
+  "youDo": [
+    "Log in to GitHub and enable 2FA",
+    "Create and save the OAuth app to obtain credentials",
+    "Choose and document required scopes",
+    "Store Client ID and Secret securely",
+    "Deploy the credentials to production"
+  ],
+  "openQuestions": [
+    "What delimiter (space vs comma) should be used for the scope parameter in practice?",
+    "What exact error code/message is returned for a redirect_uri mismatch?",
+    "Are there any hidden rate limits or usage caps for newly created OAuth apps?",
+    "Is any additional verification needed for apps accessing private repositories?"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "GitHub requires redirect URLs to be HTTPS and disallows fragments.",
+      "quote": "Starting February 1, 2027, GitHub.com will reject authorization requests that use a redirect URL containing a URL fragment, such as `https://example.com/callback#section`. You also won't be able to register callback URLs that contain fragments. To avoid sign-in failures, remove any fragments from your app's callback URLs and `redirect_uri` values.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F2",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If no redirect_uri is supplied, GitHub redirects to the first callback URL configured in the app settings.",
+      "quote": "The `redirect_uri` parameter is optional. If left out, GitHub will redirect users to the first callback URL configured in the OAuth app settings.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F3",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The scope parameter is a space-delimited list of scopes requested by the app.",
+      "quote": "A space-delimited list of [scopes](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps). If not provided, `scope` defaults to an empty list for users that have not authorized any scopes for the application.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F4",
+      "topic": "where",
+      "signal": "none",
+      "claim": "All developers must register their application before using OAuth.",
+      "quote": "All developers need to [register their application]",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F5",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "The redirect URI must exactly match the registered callback URL.",
+      "quote": "If provided, the redirect URL's host and port must exactly match the callback URL.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F6",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The scope parameter is a space‑delimited list of scopes granted by the user.",
+      "quote": "The `scope` attribute lists scopes attached to the token that were granted by the user.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F7",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "If no scope is provided, the token has no scopes and only public read access.",
+      "quote": "(no scope) Grants read-only access to public information",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F8",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The `repo` scope grants read/write access to code, commit statuses, collaborators, and deployment statuses for public and private repositories.",
+      "quote": "`repo` Grants read/write access to code, commit statuses, collaborators, and deployment statuses for public and private repositories and organizations.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F9",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If the redirect_uri is omitted, GitHub redirects to the callback URL configured in the OAuth Application settings.",
+      "quote": "If left out, GitHub will redirect users to the callback URL configured in the OAuth Application settings.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F10",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If the OAuth application is suspended, GitHub redirects to the callback URL with an error indicating redirect_uri_mismatch.",
+      "quote": "If the OAuth application you set up has been suspended ... GitHub will redirect to the registered callback URL with the following parameters summarizing the error:",
+      "sourceId": "S4",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F11",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If the user rejects access, GitHub redirects to the callback URL with an error indicating redirect_uri_mismatch.",
+      "quote": "If the user rejects access to your application, GitHub will redirect to the registered callback URL with the following parameters summarizing the error:",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F12",
+      "topic": "where",
+      "signal": "none",
+      "claim": "Developers must register their application at GitHub settings before getting started.",
+      "quote": "All developers need to [register their application](https://github.com/settings/applications/new) before getting started.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F13",
+      "topic": "step",
+      "signal": "none",
+      "claim": "A registered OAuth application receives a unique Client ID and Client Secret.",
+      "quote": "A registered OAuth application is assigned a unique Client ID and Client Secret.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F14",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Redirect URI host and port must exactly match the callback URL; path must be a subdirectory of it.",
+      "quote": "If provided, the redirect URL’s host and port must exactly match the callback URL. The redirect URL’s path must reference a subdirectory of the callback URL.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F15",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "The redirect_uri parameter is optional; if omitted GitHub uses the configured callback URL.",
+      "quote": "The `redirect_uri` parameter is optional. If left out, GitHub will redirect users to the callback URL configured in the OAuth Application settings.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F16",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Scopes are provided as a comma‑separated list and define token permissions.",
+      "quote": "`scope` | `string` | A comma separated list of [scopes](#scopes).",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F17",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The `repo` scope grants read/write access to public and private repositories and organizations.",
+      "quote": "`repo` | Grants read/write access to code, commit statuses, and deployment statuses for public and private repositories and organizations.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F18",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "If redirect_uri does not match the registered callback, GitHub returns an error redirect.",
+      "quote": "error=redirect_uri_mismatch ... The redirect_uri MUST match the registered callback URL for this application.",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F19",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If you connect this app through Composio, add Composio's callback URL to your OAuth app's allowed redirect URIs: https://backend.composio.dev/api/v1/auth-apps/add",
+      "quote": "oauth_redirect_uri default: https://backend.composio.dev/api/v1/auth-apps/add",
+      "sourceId": "COMPOSIO",
+      "evidence": "sourced"
+    },
+    {
+      "id": "H1",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "An OAuth app can have up to 10 callback URLs.",
+      "quote": "You can enter up to 10 callback URLs.",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H2",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "Organizations can restrict OAuth app access, so an org owner may have to approve your app before it can read that org's data.",
+      "quote": "users can request owner approval for OAuth apps they'd like to use",
+      "sourceId": "H2",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H3",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "From 5 January 2027, new GitHub Apps and OAuth apps on GitHub.com only get expiring user access tokens, so plan for refresh tokens.",
+      "quote": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com will only support expiring user access tokens.",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H4",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "A user or organization can own up to 100 OAuth apps.",
+      "quote": "A user or organization can own up to 100 OAuth apps.",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "title": "Authorizing OAuth apps - GitHub Docs",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.github.com/enterprise/2.16/developer/apps/building-oauth-apps/understanding-scopes-for-oauth-apps",
+      "title": "Understanding scopes for OAuth Apps | GitHub Developer Guide",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.github.com/en/enterprise-server@3.5/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "title": "Scopes for OAuth apps - GitHub Enterprise Server 3.5 Docs",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.github.com/enterprise/2.1/developer/v3/oauth",
+      "title": "OAuth | GitHub Developer Guide",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.github.com/enterprise/11.10.340/developer/v3/oauth",
+      "title": "OAuth | GitHub API",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/orgs/community/discussions/140199",
+      "title": "Can I change app permissions when authorizing Github Apps? · community · Discussion #140199 · GitHub",
+      "official": false
+    },
+    {
+      "id": "S7",
+      "url": "https://blog.logto.io/github-apps-vs-oauth-apps",
+      "title": "GitHub Apps vs. OAuth Apps: Choose the right GitHub connection · Logto blog",
+      "official": false
+    },
+    {
+      "id": "COMPOSIO",
+      "url": "https://docs.composio.dev/toolkits/github",
+      "title": "Composio toolkit API: GitHub",
+      "official": true
+    },
+    {
+      "id": "COMPOSIO-DOCS",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "title": "Composio docs: managed app vs your own app",
+      "official": true
+    },
+    {
+      "id": "H1",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "GitHub Docs: Creating an OAuth app",
+      "official": true
+    },
+    {
+      "id": "H2",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "title": "GitHub Docs: OAuth app access restrictions",
+      "official": true
+    }
+  ],
+  "stats": {
+    "searches": 5,
+    "pagesRead": 7,
+    "llmCalls": 8,
+    "seconds": 10,
+    "droppedQuotes": 2
+  },
+  "checks": [
+    {
+      "evidence": "sourced",
+      "note": "Hand checked against GitHub Docs on 8 Dec 2026. Confirmed: no approval step in registration, 100 apps per owner, org owners can restrict access."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Corrected: a source implied a single callback URL. GitHub now allows up to 10. Added the January 2027 expiring token change, which the agent did not find."
+    },
+    {
+      "evidence": "uncertain",
+      "note": "Not tested: the GitHub account was not signed in in our test browser, so this guide has no tested steps."
+    }
+  ]
+}

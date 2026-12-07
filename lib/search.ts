@@ -6,13 +6,18 @@ export interface SearchHit {
   score: number;
 }
 
-export async function tavilySearch(query: string, maxResults = 5): Promise<SearchHit[]> {
+export async function tavilySearch(query: string, maxResults = 5, includeDomains?: string[]): Promise<SearchHit[]> {
   const key = env("TAVILY_API_KEY");
   if (!key) throw new Error("TAVILY_API_KEY missing");
   const res = await fetch("https://api.tavily.com/search", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, max_results: maxResults, search_depth: "basic" }),
+    body: JSON.stringify({
+      query,
+      max_results: maxResults,
+      search_depth: "basic",
+      ...(includeDomains?.length ? { include_domains: includeDomains } : {}),
+    }),
   });
   if (res.status === 432 || res.status === 433) throw new Error("Search limit reached for this month");
   if (!res.ok) throw new Error(`Search failed (${res.status})`);

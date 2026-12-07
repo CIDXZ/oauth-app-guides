@@ -24,14 +24,17 @@ export async function chatJson<T>(opts: {
   user: string;
   size: "small" | "large";
   maxTokens?: number;
+  offset?: number;
 }): Promise<LlmResult<T>> {
   const key = env("GROQ_API_KEY");
   if (!key) throw new Error("GROQ_API_KEY missing");
   const pool = MODELS[opts.size];
-  const start = opts.size === "small" ? rr++ % pool.length : 0;
+  const start = (opts.size === "small" ? rr++ : 0) + (opts.offset ?? 0);
   let lastErr = "";
+  let lastModel = "";
   for (let attempt = 0; attempt < pool.length * 2; attempt++) {
     const model = pool[(start + attempt) % pool.length];
+    lastModel = model;
     const body: Record<string, unknown> = {
       model,
       temperature: 0.1,
@@ -74,5 +77,5 @@ export async function chatJson<T>(opts: {
       lastErr = `${model} returned invalid JSON`;
     }
   }
-  throw new Error(`LLM failed: ${lastErr}`);
+  throw new Error(`LLM failed: ${lastErr} (last tried ${lastModel})`);
 }

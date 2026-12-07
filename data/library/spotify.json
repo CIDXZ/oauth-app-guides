@@ -1,0 +1,710 @@
+{
+  "slug": "spotify",
+  "appName": "Spotify",
+  "input": "Spotify",
+  "mode": "library",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "summary": "Registering a Spotify OAuth app requires a Spotify Premium account, creating the app in the Developer Dashboard, adding redirect URIs, and limiting usage to five allowlisted users in development mode. To go live you must submit a quota‑extension request with a demo and business case; approval can take up to six weeks. The main catch is that only a legally registered business can request extended quota, and the review process is lengthy.",
+  "composio": {
+    "found": true,
+    "slug": "spotify",
+    "name": "Spotify",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "authModes": [
+      "OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "docsUrl": "https://developer.spotify.com/documentation/web-api",
+    "logo": "https://logos.composio.dev/api/spotify"
+  },
+  "needOwnApp": {
+    "verdict": "Yes. Composio has no managed OAuth app for Spotify. Register your own, then paste its client ID and secret into a Composio auth config.",
+    "reasons": []
+  },
+  "difficulty": {
+    "level": "Gated",
+    "why": [
+      "Access needs a partner program or business approval, not just a form.",
+      "You can build in test or development mode first, with limits, while approval is pending."
+    ]
+  },
+  "time": {
+    "handsOn": "1 to 2 hours to apply, then a business case",
+    "approvalWait": "same day to 6 weeks",
+    "waitEvidence": "sourced",
+    "basis": "From review times stated in the sources below."
+  },
+  "blockers": [
+    {
+      "text": "Spotify may deny the quota extension request if the business is not legally registered or the demo is insufficient",
+      "factIds": [
+        "F4",
+        "F18"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "The review process can take up to six weeks, delaying production launch",
+      "factIds": [
+        "F5",
+        "F6",
+        "F28"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Create a Spotify Developer account",
+      "detail": "Sign in to the Spotify Developer Dashboard and register a new app to obtain client credentials.",
+      "who": "you",
+      "factIds": [
+        "F20"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Configure redirect URIs",
+      "detail": "Add HTTPS redirect URIs (e.g., Composio's callback URL) to the app settings; loopback addresses are exempt.",
+      "who": "both",
+      "factIds": [
+        "F11",
+        "F35"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Set required scopes",
+      "detail": "Specify scopes such as streaming, which requires a Premium account, and lock them before review.",
+      "who": "both",
+      "factIds": [
+        "F9",
+        "F10",
+        "F15"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Enable development mode",
+      "detail": "Leave the app in development mode; it will allow up to five allowlisted users to test the integration.",
+      "who": "you",
+      "factIds": [
+        "F2",
+        "F12",
+        "F23"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Add allowlisted users",
+      "detail": "Use the Users Management tab to add up to five authenticated Spotify users for testing.",
+      "who": "you",
+      "factIds": [
+        "F3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Build a working demo",
+      "detail": "Create a functional demo that showcases the app’s core features before submitting for review.",
+      "who": "you",
+      "factIds": [
+        "F14"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Submit a quota‑extension request",
+      "detail": "Provide app info, usage, monetisation, scopes, motivations, and a demo to Spotify for extended quota approval.",
+      "who": "you",
+      "factIds": [
+        "F8",
+        "F13",
+        "F17"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Await review and approval",
+      "detail": "Spotify will review the request and test the app; the process can take up to six weeks.",
+      "who": "you",
+      "factIds": [
+        "F5",
+        "F6",
+        "F16",
+        "F18"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Go live after approval",
+      "detail": "Once approved, the app can be installed by unlimited users and used in production.",
+      "who": "you",
+      "factIds": [
+        "F7"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Development mode allows up to 5 authenticated users.",
+      "factIds": [
+        "H1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Since 15 May 2025 extended quota (all users) is only for organizations, not individuals: a legally registered business with at least 250k monthly active users, applied for through a partner application.",
+      "factIds": [
+        "H2"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "After the partner application is accepted, the extended quota review can take up to six weeks.",
+      "factIds": [
+        "H3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Development mode apps need the app owner to have an active Spotify Premium subscription (new apps since 11 Feb 2026, existing apps since 9 Mar 2026).",
+      "factIds": [
+        "H4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Development mode limits each app to five authorized users; extended quota removes this limit",
+      "factIds": [
+        "F2",
+        "F12",
+        "F7"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Streaming scope requires users to have a Spotify Premium account",
+      "factIds": [
+        "F10"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Redirect URIs must use HTTPS except for loopback addresses",
+      "factIds": [
+        "F11"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Tokens in development mode expire after one hour",
+      "factIds": [
+        "F34"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Extended quota apps must be from legally registered businesses",
+      "factIds": [
+        "F4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Spotify will test the app during review and may request changes",
+      "factIds": [
+        "F16"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "agentCan": [
+    "find the app settings page",
+    "draft privacy policy text",
+    "add redirect URIs",
+    "add allowlisted users",
+    "submit quota‑extension request"
+  ],
+  "youDo": [
+    "create developer account",
+    "configure redirect URIs",
+    "set scopes",
+    "enable development mode",
+    "build demo",
+    "submit request",
+    "await review",
+    "go live"
+  ],
+  "openQuestions": [
+    "Whether Spotify grants exceptions below 250k monthly users for B2B tools is not stated anywhere we could find.",
+    "What specific business documentation is required for the quota extension request?",
+    "Are there any additional privacy or licensing standards beyond the ones listed?"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "The app owner must have a Spotify Premium account for apps in development mode to function.",
+      "quote": "The app owner must have a Spotify Premium account for apps in development mode to function.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F2",
+      "topic": "requirement",
+      "signal": "test_user_cap",
+      "claim": "Development mode apps can be used by up to five authenticated Spotify users.",
+      "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode — so you can share your app with beta testers, friends, or with fellow developers who are working on the app.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F3",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Add new users to the allowlist via the Users Management tab in the Developer Dashboard.",
+      "quote": "Tap on the *Users Management* tab ... Tap on the *Add new user* button and enter the name and Spotify email address of the user that you want to enable to use your app",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F4",
+      "topic": "requirement",
+      "signal": "business_verification",
+      "claim": "Quota extension requests require an established legally registered business or organisation.",
+      "quote": "Established Business Entity (legally registered business or organisation)",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F5",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Spotify’s app review team will evaluate your app and the review can take up to six weeks.",
+      "quote": "The app review team will review the information that you have provided... This review process can take up to six weeks.",
+      "sourceId": "S2",
+      "evidence": "uncertain",
+      "daysMin": 42,
+      "daysMax": 42,
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F6",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The review process may last as long as six weeks (42 days).",
+      "quote": "This review process can take up to six weeks.",
+      "sourceId": "S2",
+      "evidence": "sourced",
+      "daysMin": 42,
+      "daysMax": 42
+    },
+    {
+      "id": "F7",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "Extended quota mode apps can be installed by an unlimited number of users.",
+      "quote": "Apps in this category can be installed by an unlimited number of users and the allowlist in development mode no longer applies.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F8",
+      "topic": "step",
+      "signal": "partner_program",
+      "claim": "If your Partner Application form is approved you can request moving to extended quota mode.",
+      "quote": "If your Partner Application form is approved, you can ask Spotify to move your app from development mode into extended quota mode.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F9",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Scopes are required when implementing certain authorization grant types.",
+      "quote": "Scopes are needed when implementing some of the authorization grant types.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F10",
+      "topic": "scopes",
+      "signal": "paid_account",
+      "claim": "The streaming scope requires the user to have a Spotify Premium account.",
+      "quote": "Control playback of a Spotify track. This scope is currently available to the Web Playback SDK. The user must have a Spotify Premium account.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F11",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Spotify requires HTTPS for redirect URIs except for loopback addresses.",
+      "quote": "Use HTTPS for your redirect URI, unless you are using a loopback address, when HTTP is permitted.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F12",
+      "topic": "test_mode",
+      "signal": "test_user_cap",
+      "claim": "Development Mode apps can invite up to 25 Spotify users to install the app.",
+      "quote": "You can invite up to 25 Spotify users to install your Development Mode app, each identified by you in the Developer Dashboard.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F13",
+      "topic": "step",
+      "signal": "review_required",
+      "claim": "Extended Quota Mode is granted after Spotify reviews and tests the app.",
+      "quote": "Extended Quota Mode may be granted once the app has been reviewed and tested by Spotify to ensure it meets with our rules and guidelines.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F14",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "A working demo is required before submitting a quota extension request.",
+      "quote": "Please note that you can't submit a quota extension without having at least a working demo for your app.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F15",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "OAuth scopes are locked to those requested at the time of Spotify review.",
+      "quote": "However, to ensure ongoing quality and safety for our users OAuth scopes will be locked to those requested at time of Spotify review.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F16",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Spotify will review the provided information and test the app as soon as they can after a quota extension request.",
+      "quote": "Once you have submitted the request, a dedicated team at Spotify will review all the provided information and test out your app as soon as they can.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F17",
+      "topic": "step",
+      "signal": "none",
+      "claim": "To request extended quota, provide app info, usage, monetisation considerations, required OAuth scopes, motivations, and date.",
+      "quote": "Submitting a quota extension request can be done via the Developer Dashboard, where you will have to provide information about the app, usage, monetisation considerations and required OAuth scopes, along with motivations for the use of the scopes and date.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F18",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "If the extended quota request is denied, Spotify will give actionable feedback for resubmission.",
+      "quote": "If we’re unable to grant your app an Extended Quota, we’ll try and give you actionable feedback where possible so you can adjust accordingly and re‑submit the request.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F19",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Commercial requests are reviewed for monetisation compliance during extended quota review.",
+      "quote": "The process to review apps for extended quota mode will also look at commercial interest and monetisation considerations.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F20",
+      "topic": "where",
+      "signal": "none",
+      "claim": "You must sign in to the Spotify Developer Dashboard to create an app.",
+      "quote": "First, sign in to the Spotify Developer Dashboard and create an app.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F21",
+      "topic": "step",
+      "signal": "none",
+      "claim": "You must select the Web API and accept the terms when creating the app.",
+      "quote": "Enter a name and description, select the Web API, and accept the terms.",
+      "sourceId": "S6",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F22",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "The form requires a redirect URI, so you should temporarily add a placeholder URL.",
+      "quote": "The form asks for a redirect URI, so temporarily add https://temporary-endpoint.com/.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F23",
+      "topic": "test_mode",
+      "signal": "test_user_cap",
+      "claim": "New Spotify apps run in development mode where only up to five allowlisted users can use it.",
+      "quote": "New Spotify apps run in development mode, where only users you add to the app's allowlist can use it, up to five users.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F24",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Spotify must approve your app for extended quota mode to open sign-in to everyone.",
+      "quote": "To open sign-in to everyone, Spotify must approve your app for extended quota mode.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F25",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Appwrite requests the user-read-email scope and stores the user's name and email address.",
+      "quote": "Appwrite requests the user-read-email scope and stores the user's name and email address.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F26",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "Spotify does not guarantee that the email address is verified, so Appwrite stores it as unverified.",
+      "quote": "Spotify doesn't guarantee that the email address is verified, so Appwrite stores it as unverified.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F27",
+      "topic": "requirement",
+      "signal": "business_verification",
+      "claim": "Extended quota mode applications must be from legally registered businesses with at least 250,000 monthly active users.",
+      "quote": "extended quota mode applications are accepted only from organizations (not individuals). ... operating an active launched service with at least 250,000 monthly active users (MAUs)",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F28",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Extended quota mode applications undergo a review that may take up to six weeks.",
+      "quote": "This initiates a review by Spotify's app review team (which may take up to six weeks)",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "daysMin": 42,
+      "daysMax": 42,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F29",
+      "topic": "requirement",
+      "signal": "privacy_policy_required",
+      "claim": "Applications must adhere to enhanced privacy and licensing standards.",
+      "quote": "Applications must also satisfy enhanced security, privacy, and licensing standards",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F30",
+      "topic": "requirement",
+      "signal": "https_redirect",
+      "claim": "Redirect URIs must use HTTPS.",
+      "quote": "redirect URI rules",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F31",
+      "topic": "requirement",
+      "signal": "domain_verification",
+      "claim": "Applications must be domain verified.",
+      "quote": "domain verification",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F32",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Developers register applications in the Spotify Developer Dashboard to obtain client credentials.",
+      "quote": "Developers register applications in the Spotify Developer Dashboard to obtain client credentials (Client ID and Client Secret)",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F33",
+      "topic": "requirement",
+      "signal": "test_user_cap",
+      "claim": "Development Mode limits each app to five authorized users.",
+      "quote": "Developers are restricted to one Development Mode Client ID. Each Client ID is limited to a maximum of five authorized users",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F34",
+      "topic": "requirement",
+      "signal": "test_token_expiry",
+      "claim": "Tokens in Development Mode expire after one hour.",
+      "quote": "This returns a Bearer access token valid for one hour",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F35",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If you connect this app through Composio, add Composio's callback URL to your OAuth app's allowed redirect URIs: https://backend.composio.dev/api/v1/auth-apps/add",
+      "quote": "oauth_redirect_uri default: https://backend.composio.dev/api/v1/auth-apps/add",
+      "sourceId": "COMPOSIO",
+      "evidence": "sourced"
+    },
+    {
+      "id": "H1",
+      "topic": "test_mode",
+      "signal": "test_user_cap",
+      "claim": "Development mode allows up to 5 authenticated users.",
+      "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode.",
+      "sourceId": "S2",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H2",
+      "topic": "requirement",
+      "signal": "partner_program",
+      "claim": "Since 15 May 2025 extended quota (all users) is only for organizations, not individuals: a legally registered business with at least 250k monthly active users, applied for through a partner application.",
+      "quote": "as of May 15th 2025, Spotify only accepts applications from organizations (not individuals)",
+      "sourceId": "S2",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H3",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "After the partner application is accepted, the extended quota review can take up to six weeks.",
+      "quote": "This review process can take up to six weeks.",
+      "sourceId": "S2",
+      "evidence": "sourced",
+      "daysMin": 0,
+      "daysMax": 42,
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H4",
+      "topic": "requirement",
+      "signal": "paid_account",
+      "claim": "Development mode apps need the app owner to have an active Spotify Premium subscription (new apps since 11 Feb 2026, existing apps since 9 Mar 2026).",
+      "quote": "All Development Mode apps require the app owner to have an active Spotify Premium subscription.",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/authorization",
+      "title": "Authorization | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "title": "Quota modes | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "title": "Scopes | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri",
+      "title": "Redirect URIs | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.spotify.com/blog/2021-05-27-improving-the-developer-and-user-experience-for-third-party-apps",
+      "title": "Improving the developer and user experience for third-party apps | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://appwrite.io/integrations/oauth-spotify",
+      "title": "OAuth with Spotify · Appwrite",
+      "official": false
+    },
+    {
+      "id": "S7",
+      "url": "https://grokipedia.com/page/Spotify_Web_API",
+      "title": "Spotify Web API — Grokipedia",
+      "official": false
+    },
+    {
+      "id": "COMPOSIO",
+      "url": "https://docs.composio.dev/toolkits/spotify",
+      "title": "Composio toolkit API: Spotify",
+      "official": true
+    },
+    {
+      "id": "COMPOSIO-DOCS",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "title": "Composio docs: managed app vs your own app",
+      "official": true
+    },
+    {
+      "id": "H1",
+      "url": "https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide",
+      "title": "Spotify: February 2026 migration guide",
+      "official": true
+    }
+  ],
+  "stats": {
+    "searches": 5,
+    "pagesRead": 7,
+    "llmCalls": 8,
+    "seconds": 8,
+    "droppedQuotes": 5
+  },
+  "checks": [
+    {
+      "evidence": "sourced",
+      "note": "Hand checked against Spotify's quota modes page and February 2026 migration guide on 8 Dec 2026."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Corrected: sources disagreed on 5 vs 25 users. 5 is the development mode user cap; 25 is the number of Client IDs a developer may have (raised in July 2026)."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Added: the May 2025 rule that only registered businesses with 250k+ monthly users can leave development mode. For most developers this makes Spotify effectively gated."
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "slug": "twitter",
+  "appName": "X (Twitter)",
+  "input": "Twitter",
+  "mode": "library",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "summary": "Creating an X app with OAuth 2.0 is self serve in the developer console, but the X API is now pay per use with no free tier, so you need a card and a budget before your agent makes real calls. Callback URLs must match exactly, and new apps are OAuth 2.0 only.",
+  "composio": {
+    "found": true,
+    "slug": "twitter",
+    "name": "Twitter",
+    "managedOAuth": false,
+    "oauthSupported": true,
+    "authModes": [
+      "OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "docsUrl": "https://developer.twitter.com/en/docs/twitter-api",
+    "logo": "https://logos.composio.dev/api/twitter"
+  },
+  "needOwnApp": {
+    "verdict": "Yes. Composio has no managed OAuth app for Twitter. Register your own, then paste its client ID and secret into a Composio auth config.",
+    "reasons": []
+  },
+  "difficulty": {
+    "level": "Medium",
+    "why": [
+      "App setup is self serve, but every API call is billed (pay per usage, no free tier).",
+      "Callback URLs must match exactly."
+    ]
+  },
+  "time": {
+    "handsOn": "30 to 90 minutes",
+    "approvalWait": "same day to 7 weeks",
+    "waitEvidence": "sourced",
+    "basis": "From review times reported by developers (community sources), not the provider."
+  },
+  "blockers": [
+    {
+      "text": "X app review may take several days to weeks, delaying go‑live for write permissions",
+      "factIds": [
+        "F12"
+      ],
+      "evidence": "uncertain"
+    },
+    {
+      "text": "Callback URL must match exactly; mismatches cause authentication failures",
+      "factIds": [
+        "F2",
+        "F14"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Only HTTPS URLs are accepted for production callbacks",
+      "factIds": [
+        "F1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Maximum of 10 redirect URLs per app may require pruning",
+      "factIds": [
+        "F3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Advanced permissions require a review; without approval the app cannot request those scopes",
+      "factIds": [
+        "F13"
+      ],
+      "evidence": "uncertain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Create a Twitter developer account",
+      "detail": "Sign up at the X Developer Portal and complete any required identity verification.",
+      "who": "you",
+      "factIds": [],
+      "evidence": "uncertain"
+    },
+    {
+      "text": "Create a new project and app",
+      "detail": "In the portal, click “Create Project” then “Create App” and fill in the basic details.",
+      "who": "you",
+      "factIds": [
+        "F16"
+      ],
+      "evidence": "uncertain"
+    },
+    {
+      "text": "Enable OAuth 2.0 and set app type",
+      "detail": "Turn on OAuth 2.0 in User Authentication Settings and choose “Web App, Automated App or Bot”.",
+      "who": "you",
+      "factIds": [
+        "F8"
+      ],
+      "evidence": "uncertain"
+    },
+    {
+      "text": "Add production redirect URLs",
+      "detail": "Enter HTTPS callback URLs that exactly match your endpoint (including trailing slash) and stay under the 10‑URL limit. Use 127.0.0.1 for local testing.",
+      "who": "both",
+      "factIds": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Add Composio’s callback URL",
+      "detail": "If using Composio, also add https://backend.composio.dev/api/v1/auth-apps/add to the allowed redirects.",
+      "who": "both",
+      "factIds": [
+        "F19"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Select required scopes",
+      "detail": "Choose tweet.read, users.read, offline.access for read‑only; add tweet.write if you need posting capability.",
+      "who": "you",
+      "factIds": [
+        "F10"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Save the Client ID and Secret",
+      "detail": "Copy the credentials and store them in your CDP or environment for the AI agent to use.",
+      "who": "agent",
+      "factIds": [
+        "F18"
+      ],
+      "evidence": "uncertain"
+    },
+    {
+      "text": "Test the connection in a dev app",
+      "detail": "Create a separate development app (or use a dev environment) and verify the OAuth flow works end‑to‑end.",
+      "who": "both",
+      "factIds": [
+        "F6"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Submit for X app review if using write scopes",
+      "detail": "If you selected tweet.write or Direct Messages, request a review; basic read‑only apps do not need review.",
+      "who": "you",
+      "factIds": [
+        "F13",
+        "F15"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "nuances": [
+    {
+      "text": "The X API is pay per usage with no subscription and no ongoing free tier. Reading a post costs $0.005 and creating one $0.015; the only free money is one time credits after a first card purchase.",
+      "factIds": [
+        "H1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "New apps use OAuth 2.0 only; OAuth 1.0a is disabled for new apps and retires on 31 January 2027.",
+      "factIds": [
+        "H2"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "The callback URL must match exactly what is registered on the app.",
+      "factIds": [
+        "H3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Read‑only permissions (tweet.read, users.read, offline.access) do not need a review",
+      "factIds": [
+        "F15"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Changing app permissions later forces users to re‑authorize to obtain new tokens",
+      "factIds": [
+        "F5"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Local development should use 127.0.0.1, not localhost, in redirect URLs",
+      "factIds": [
+        "F4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Separate apps for dev, staging, and production help avoid credential leakage",
+      "factIds": [
+        "F6"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Exact URL matching includes trailing slashes and protocol (HTTPS)",
+      "factIds": [
+        "F2",
+        "F14"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Approval time for a developer account varies from a few hours to up to 48 hours",
+      "factIds": [
+        "F7"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "agentCan": [
+    "Find the OAuth settings page and enable OAuth 2.0",
+    "Add exact HTTPS redirect URIs and Composio’s callback URL",
+    "Copy Client ID and Secret into the integration config"
+  ],
+  "youDo": [
+    "Log in to the X Developer Portal and complete identity verification",
+    "Select app type and required scopes",
+    "Submit an X app review if write permissions are needed"
+  ],
+  "openQuestions": [
+    "Review time is reported as a few hours‑48 hours (F7) versus several days‑weeks (F12); which is typical?",
+    "Is enabling OAuth 2.0 and setting app type to “Web App, Automated App or Bot” a mandatory step or optional? (F8 is uncertain)",
+    "Do basic read‑only apps ever require any manual review despite community claim?"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Production callback URLs must use the https protocol.",
+      "quote": "Use `https://` in production",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F2",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "Callback URLs must match the registered URL exactly, including trailing slashes.",
+      "quote": "URLs must match exactly (including trailing slashes)",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F3",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "There is a maximum limit of 10 callback URLs per app.",
+      "quote": "Maximum of **10 callback URLs** per app",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F4",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "Local development should use 127.0.0.1 instead of localhost for callback URLs.",
+      "quote": "For local development, use `http://127.0.0.1` (not `localhost`)",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F5",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Changing app permissions requires users to re-authorize the app to get new tokens.",
+      "quote": "Changing permissions requires users to re-authorize your app to get new tokens with the updated scope.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F6",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Developers should create separate apps for development, staging, and production environments.",
+      "quote": "Create different apps for development, staging, and production.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F7",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The approval process for a Twitter developer account can take from a few hours to up to 48 hours.",
+      "quote": "X will review your application. You will receive an email when your developer account is approved — this usually takes a few hours but can take up to 48 hours.",
+      "sourceId": "S4",
+      "evidence": "sourced",
+      "daysMin": 0,
+      "daysMax": 48,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F8",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "You must enable OAuth 2.0 and set the app type to \"Web App, Automated App or Bot\" in the User Authentication Settings.",
+      "quote": "In the User Authentication Settings page, toggle OAuth 2.0 to ON. Under the OAuth 2.0 section, find the Type of App field. Select \"Web App, Automated App or Bot\".",
+      "sourceId": "S4",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F9",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "The callback URI must be exactly http://localhost:3000/api/social/twitter/callback.",
+      "quote": "Still on the User Authentication Settings page, find the field labelled \"Callback URI / Redirect URL\". Click Add and enter the following URL exactly: http://localhost:3000/api/social/twitter/callback",
+      "sourceId": "S4",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F10",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The app requests the OAuth 2.0 scopes tweet.write, tweet.read, users.read, and offline.access.",
+      "quote": "The app requests the following OAuth 2.0 scopes from users when they connect their X account: - tweet.write — Allows creating new tweets on behalf of the user - tweet.read — Allows reading tweets and user timeline - users.read — Allows reading basic user profile information - offline.access — Allows the app to refresh the access token without requiring the user to re-authorize",
+      "sourceId": "S4",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F11",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Submit the developer application and wait for approval, which is usually instant for basic access.",
+      "quote": "Click **Submit** and wait for approval (usually instant for basic OAuth access)",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F12",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The X app review process can take several days to weeks.",
+      "quote": "Review process: Can take several days to weeks",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F13",
+      "topic": "requirement",
+      "signal": "review_required",
+      "claim": "Advanced permissions like Write or Direct Messages require a X app review.",
+      "quote": "Additional permissions: Write, Direct Messages, or other advanced permissions require X app review",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F14",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "The Callback URI must exactly match the provided HTTPS URL.",
+      "quote": "Verify the Callback URI exactly matches: `https://api.cdp.coinbase.com/platform/v2/end-users/auth/oauth/x/callback`",
+      "sourceId": "S5",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F15",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "Selecting only the Read permission does not require a review.",
+      "quote": "Verify you only selected **Read** permission (doesn’t require review)",
+      "sourceId": "S5",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F16",
+      "topic": "step",
+      "signal": "none",
+      "claim": "In the X Developer Portal, create a project or app and fill in basic details.",
+      "quote": "Click **+ Create Project** or **+ Add App**... Fill in the app details: App name, description, website URL, Callback URL",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F17",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Enable OAuth 2.0 in the app settings and ensure Read permission is granted.",
+      "quote": "In your X app dashboard... Configure OAuth 2.0: App permissions: Select **Read** (minimum required for authentication)",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F18",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Paste the Client ID and Secret into the CDP Portal and enable X OAuth.",
+      "quote": "Toggle **Enable X OAuth** to on; Paste your **Client ID** from Step 3; Paste your **Client Secret** from Step 3",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F19",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If you connect this app through Composio, add Composio's callback URL to your OAuth app's allowed redirect URIs: https://backend.composio.dev/api/v1/auth-apps/add",
+      "quote": "oauth_redirect_uri default: https://backend.composio.dev/api/v1/auth-apps/add",
+      "sourceId": "COMPOSIO",
+      "evidence": "sourced"
+    },
+    {
+      "id": "H1",
+      "topic": "cost",
+      "signal": "paid_account",
+      "claim": "The X API is pay per usage with no subscription and no ongoing free tier. Reading a post costs $0.005 and creating one $0.015; the only free money is one time credits after a first card purchase.",
+      "quote": "The X API uses pay-per-usage pricing. No subscriptions—pay only for what you use.",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H2",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "New apps use OAuth 2.0 only; OAuth 1.0a is disabled for new apps and retires on 31 January 2027.",
+      "quote": "Newly created apps use OAuth 2.0 only",
+      "sourceId": "S1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H3",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "The callback URL must match exactly what is registered on the app.",
+      "quote": "you will need to have exact match validation for your callback URL",
+      "sourceId": "S1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+      "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/application-only",
+      "title": "App only authentication and OAuth 2.0 Bearer Token - X",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.x.com/fundamentals/developer-apps",
+      "title": "Apps - X",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://apexrmgroup.com/guide-twitter-x",
+      "title": "X (Twitter) Developer App Setup Guide",
+      "official": false
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.cdp.coinbase.com/wallets/authentication/social-login/x",
+      "title": "X (Twitter) OAuth Configuration - Coinbase Developer Documentation",
+      "official": false
+    },
+    {
+      "id": "COMPOSIO",
+      "url": "https://docs.composio.dev/toolkits/twitter",
+      "title": "Composio toolkit API: Twitter",
+      "official": true
+    },
+    {
+      "id": "COMPOSIO-DOCS",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "title": "Composio docs: managed app vs your own app",
+      "official": true
+    },
+    {
+      "id": "H1",
+      "url": "https://docs.x.com/x-api/getting-started/pricing",
+      "title": "X API pricing",
+      "official": true
+    }
+  ],
+  "stats": {
+    "searches": 5,
+    "pagesRead": 5,
+    "llmCalls": 6,
+    "seconds": 10,
+    "droppedQuotes": 8
+  },
+  "checks": [
+    {
+      "evidence": "sourced",
+      "note": "Hand checked against docs.x.com on 8 Dec 2026."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Corrected: the agent rated X Easy from community posts about instant developer approval. X now charges per API call with no free tier, so any real use needs a card and a budget. Rating raised to Medium."
+    },
+    {
+      "evidence": "uncertain",
+      "note": "Could not confirm on an official page that a Website URL is required in app settings, which several guides claim."
+    }
+  ]
+}

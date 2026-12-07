@@ -13,6 +13,21 @@ const OWN_APP_REASONS = [
   "You connect to a custom or self hosted instance of the app.",
 ];
 
+// Providers whose developer docs live on a domain that does not match the app name.
+const KNOWN_ROOTS: Record<string, string[]> = {
+  twitter: ["x.com", "twitter.com"],
+  x: ["x.com", "twitter.com"],
+  gmail: ["google.com"],
+  googlecalendar: ["google.com"],
+  googledrive: ["google.com"],
+  youtube: ["google.com"],
+  linkedin: ["linkedin.com", "microsoft.com"],
+  outlook: ["microsoft.com"],
+  instagram: ["facebook.com", "meta.com", "instagram.com"],
+  whatsapp: ["facebook.com", "meta.com", "whatsapp.com"],
+};
+const USER_CONTENT_ROOTS = new Set(["github.com", "gitlab.com", "medium.com", "dev.to", "reddit.com", "stackoverflow.com", "substack.com"]);
+
 const TOPICS: Topic[] = ["where", "step", "requirement", "review", "review_time", "test_mode", "scopes", "redirect", "cost", "gotcha"];
 const SIGNALS: Signal[] = [
   "review_required", "business_verification", "security_assessment", "partner_program", "paid_account",
@@ -87,17 +102,30 @@ export async function* runPipeline(input: string): AsyncGenerator<PipelineEvent,
     `${name} API production access requirements app review criteria ${new Date().getFullYear()}`,
     `${name} OAuth app approval how long did review take developer`,
   ];
-  const results = await Promise.all(queries.map((q) => tavilySearch(q, 5).catch(() => [] as SearchHit[])));
-  const officialRoots = new Set<string>();
+  const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const officialRoots = new Set<string>(KNOWN_ROOTS[key] ?? []);
   if (website) officialRoots.add(baseDomain(website));
   if (composio.docsUrl) officialRoots.add(baseDomain(hostOf(composio.docsUrl)));
-  const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
   const isOfficial = (url: string) => {
     const h = hostOf(url);
-    if (/(^|\.)(community|forum|forums|support-forum|discuss|answers)\./.test(h + ".")) return false;
+    if (/(^|\.)(community|devcommunity|forum|forums|support-forum|discuss|discussions|answers|stackoverflow|devforum|devforums)\./.test(h + ".")) return false;
+    let path = "";
+    try {
+      path = new URL(url).pathname;
+    } catch {}
+    if (/\/(discussions|community|forum|forums|t5|t|questions)\//.test(path + "/")) return false;
     const root = baseDomain(h);
-    return officialRoots.has(root) || (key.length > 2 && root.replace(/[^a-z0-9]/g, "").startsWith(key));
+    // user content on code hosts is not the provider speaking, unless it is the docs subdomain
+    if (USER_CONTENT_ROOTS.has(root) && !/^(docs|developer|developers)\./.test(h)) return false;
+    return officialRoots.has(root) || (key.length > 2 && root.split(".")[0] === key);
   };
+  // one search is pinned to the provider's own domains so official docs are always in the mix
+  const pinned = [...officialRoots];
+  if (key.length > 2 && !pinned.some((r) => r.split(".")[0] === key)) pinned.push(`${key}.com`);
+  const results = await Promise.all([
+    ...queries.map((q) => tavilySearch(q, 5).catch(() => [] as SearchHit[])),
+    tavilySearch(`${name} OAuth app registration verification review requirements limits`, 6, pinned).catch(() => [] as SearchHit[]),
+  ]);
   const byUrl = new Map<string, SearchHit & { hits: number }>();
   const canon = (u: string) => {
     try {
@@ -124,7 +152,7 @@ export async function* runPipeline(input: string): AsyncGenerator<PipelineEvent,
   const official = ranked.filter((h) => isOfficial(h.url)).slice(0, 5);
   const others = ranked.filter((h) => !isOfficial(h.url)).slice(0, official.length >= 3 ? 2 : 4);
   const chosen = [...official, ...others];
-  yield { type: "log", message: `${byUrl.size} results from ${queries.length} searches. Reading ${official.length} official and ${others.length} community pages.` };
+  yield { type: "log", message: `${byUrl.size} results from ${queries.length + 1} searches (one pinned to ${pinned.join(", ")}). Reading ${official.length} official and ${others.length} community pages.` };
   if (!chosen.length) {
     yield { type: "error", message: `No sources found for ${name}. Try the app's website instead of its name.` };
     return null;
@@ -228,8 +256,9 @@ days_min/days_max only for review_time facts that state a duration (convert week
     youDo?: string[];
     openQuestions?: string[];
   } = {};
-  try {
-    const { data } = await chatJson<typeof written>({
+  const writeOnce = (offset: number) =>
+    chatJson<typeof written>({
+      offset,
       size: "large",
       maxTokens: 3500,
       system: `You write a practical guide for a developer who must register an OAuth app with ${name} and get it approved so their AI agent's users can connect ${name}. Write plain, direct sentences for developers. Use ONLY the facts provided and cite their ids in factIds. If you add a step that no fact supports, give it factIds [] (it will be shown as uncertain). Never invent numbers, prices, or durations. Prefer facts marked sourced over uncertain ones, and official sources over community ones. If two facts disagree (for example different user caps or review times), say so plainly in nuances and add it to openQuestions.
@@ -244,7 +273,19 @@ Time: hands on ${time.handsOn}; approval wait ${time.approvalWait}.
 Facts:
 ${factList}`,
     });
-    written = data;
+  const cited = (w: typeof written) =>
+    (w.steps ?? []).filter((x) => (x.factIds ?? []).some((i) => facts.some((f) => f.id === i))).length;
+  try {
+    const first = await writeOnce(0);
+    written = first.data;
+    // A guide whose steps cite no facts would show as all "uncertain". Retry once on a different model.
+    const steps = written.steps ?? [];
+    if (steps.length && cited(written) < steps.length / 2) {
+      yield { type: "log", message: `Only ${cited(written)} of ${steps.length} steps cited a fact (${first.model}). Rewriting with another model.` };
+      llmCalls++;
+      const second = await writeOnce(1).catch(() => null);
+      if (second && cited(second.data) > cited(written)) written = second.data;
+    }
   } catch (e) {
     yield { type: "log", message: `Writer failed (${(e as Error).message}). Showing the facts without a written summary.` };
   }

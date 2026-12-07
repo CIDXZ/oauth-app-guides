@@ -1,0 +1,788 @@
+{
+  "slug": "linkedin",
+  "appName": "LinkedIn",
+  "input": "LinkedIn",
+  "mode": "library",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "summary": "Creating a LinkedIn app is self serve, and Sign In with LinkedIn and Share on LinkedIn can be added yourself from the Products tab. Almost everything else, such as the marketing, sales and talent APIs, needs LinkedIn's approval, often through a partner program, so plan for a business case and an uncertain wait.",
+  "composio": {
+    "found": true,
+    "slug": "linkedin",
+    "name": "LinkedIn",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "authModes": [
+      "OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "managedScopes": [
+      "openid",
+      "profile",
+      "w_member_social",
+      "email"
+    ],
+    "docsUrl": "https://learn.microsoft.com/en-us/linkedin/",
+    "logo": "https://logos.composio.dev/api/linkedin"
+  },
+  "needOwnApp": {
+    "verdict": "Not to get started. Composio already has a managed OAuth app for LinkedIn, so your users can connect today. Register your own app when any of these apply:",
+    "reasons": [
+      "You want your own app name and logo on the OAuth consent screen.",
+      "You need scopes the managed app does not request.",
+      "You are hitting rate limits on the shared managed app.",
+      "You need faster polling triggers.",
+      "You connect to a custom or self hosted instance of the app."
+    ]
+  },
+  "difficulty": {
+    "level": "Gated",
+    "why": [
+      "Access needs a partner program or business approval, not just a form.",
+      "You can build in test or development mode first, with limits, while approval is pending."
+    ]
+  },
+  "time": {
+    "handsOn": "1 to 2 hours to apply, then a business case",
+    "approvalWait": "10 days to 4 weeks",
+    "waitEvidence": "sourced",
+    "basis": "From review times stated in the sources below."
+  },
+  "blockers": [
+    {
+      "text": "Missing LinkedIn Page super‑admin approval (30 day window)",
+      "factIds": [
+        "F8",
+        "F9"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Plus‑tier partnership request denied or not submitted",
+      "factIds": [
+        "F16",
+        "F18"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Redirect URI mismatch causing sign‑in failure",
+      "factIds": [
+        "F2",
+        "F12",
+        "F35"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Insufficient business case for required scopes",
+      "factIds": [
+        "F11",
+        "F33"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Review time exceeds expected window (up to 4 weeks)",
+      "factIds": [
+        "F34",
+        "F40"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Create the app in the LinkedIn Developer Portal",
+      "detail": "Enter name, select a company that owns a LinkedIn Page, provide a privacy‑policy URL and a logo.",
+      "who": "you",
+      "factIds": [
+        "F25",
+        "F37",
+        "F38"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Add an HTTPS redirect URI in the Auth tab",
+      "detail": "e.g. https://yourapp.com/auth/linkedin/callback; the URI must match exactly in requests.",
+      "who": "both",
+      "factIds": [
+        "F19",
+        "F1",
+        "F12",
+        "F29",
+        "F39"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Associate the app with a LinkedIn Page and request page verification",
+      "detail": "The Page super admin receives a unique URL to approve or deny the association.",
+      "who": "you",
+      "factIds": [
+        "F7",
+        "F9",
+        "F8",
+        "F26"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Apply for the Plus tier and required products",
+      "detail": "In the Products tab request the Verified on LinkedIn Plus product and the four Plus‑tier scopes (r_verify_details, r_profile_basicinfo, r_primary_current_experience, r_most_recent_education).",
+      "who": "both",
+      "factIds": [
+        "F17",
+        "F18",
+        "F20",
+        "F24"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Submit the business case for Plus‑tier review",
+      "detail": "Provide justification for the scopes; LinkedIn will review the app before production access.",
+      "who": "you",
+      "factIds": [
+        "F11",
+        "F22",
+        "F33"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Wait for page‑admin verification (up to 30 days) and LinkedIn review (10‑20 days)",
+      "detail": "Both approvals are required before moving to production.",
+      "who": "you",
+      "factIds": [
+        "F8",
+        "F34",
+        "F40"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Test the integration in Development tier",
+      "detail": "Only app admins can call the API; use the OAuth flow (response_type=code) and exchange the code for a token before it expires (30 min).",
+      "who": "agent",
+      "factIds": [
+        "F10",
+        "F21",
+        "F32"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Switch to Production tier after approvals",
+      "detail": "Verify Plus‑tier approval in the Products tab, then enable the app for real users.",
+      "who": "you",
+      "factIds": [
+        "F22",
+        "F11"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Sign In with LinkedIn using OpenID Connect and Share on LinkedIn are open permissions you add yourself from the Products tab.",
+      "factIds": [
+        "H1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Most other permissions, such as Marketing, Sales and Talent APIs, need explicit approval from LinkedIn, often through a partner program.",
+      "factIds": [
+        "H2"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Redirect URLs must be absolute URLs.",
+      "factIds": [
+        "H3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Open permissions (openid, profile, email, w_member_social) need no special approval, but Plus‑tier scopes do",
+      "factIds": [
+        "F27",
+        "F20"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Development tier limits API calls to app admins only",
+      "factIds": [
+        "F10"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Authorization codes expire after 30 minutes if not exchanged promptly",
+      "factIds": [
+        "F32"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Products added to the app are not automatically granted to members; members must consent via OAuth flow",
+      "factIds": [
+        "F36",
+        "F14"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Review timelines vary: 10‑20 days typical, but some products are case‑by‑case with no fixed schedule",
+      "factIds": [
+        "F34",
+        "F40"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "If using Composio, add its callback URL to allowed redirects",
+      "factIds": [
+        "F41"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "agentCan": [
+    "Add and verify HTTPS redirect URIs",
+    "Prepare the OAuth authorization request with required scopes",
+    "Exchange authorization code for access token promptly"
+  ],
+  "youDo": [
+    "Create the developer app and fill required form fields",
+    "Link the app to a LinkedIn Page and obtain super‑admin verification",
+    "Submit the Plus‑tier business case and wait for LinkedIn review"
+  ],
+  "openQuestions": [
+    "Exact cost or pricing for Plus tier (uncertain)",
+    "Whether the Plus tier review can be expedited",
+    "If any additional legal agreements are required beyond privacy policy"
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Redirect URLs must use HTTPS.",
+      "quote": "Add the redirect (callback) URL via `HTTPS` to your server.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F2",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "The redirect URI in the request must match one configured in the app.",
+      "quote": "Redirect URI passed in the request does not match the redirect URI added to the developer application.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F3",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The scopes your app can request depend on the Products or Partner Programs it has access to.",
+      "quote": "The scopes available to your app depend on which Products or Partner Programs your app has access to.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F4",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "You can apply for new Products under the Products tab to gain additional scopes.",
+      "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F5",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "You must configure your application in the Developer Portal to obtain a Client ID and Client Secret.",
+      "quote": "Configure your application in the Developer Portal to obtain *Client ID* and *Client Secret*.",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F6",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Click the Verify button in the Settings tab of your app.",
+      "quote": "Click the Verify button.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F7",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "Your app must be associated with a LinkedIn Page and approved by the Page super admin.",
+      "quote": "For certain functionality and products, you’re required to associate your app with a LinkedIn Page. The company you select will function as the publisher of the app. You must send an app verification request to your Page super admin who is responsible for approving or denying the request to associate an app with a LinkedIn Page.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F8",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The Page super admin has 30 days to verify the app.",
+      "quote": "Your Page super admin has 30 days to verify the app with the unique URL.",
+      "sourceId": "S2",
+      "evidence": "sourced",
+      "daysMin": 30,
+      "daysMax": 30
+    },
+    {
+      "id": "F9",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "The Page super admin must approve or deny the verification request via a unique URL.",
+      "quote": "The Page super admin will approve or deny your request when they click on the unique URL sent to them.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F10",
+      "topic": "test_mode",
+      "signal": "test_user_cap",
+      "claim": "In the Development tier, only developer app admins can access the API for testing and prototyping.",
+      "quote": "Development: Start here to test the API with your admin account. Perfect for prototyping and learning.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F11",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "The application must undergo a review process before production access is granted.",
+      "quote": "Your app will undergo application review before production access is granted.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F12",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Redirect URIs must match exactly with the settings in the Developer Portal.",
+      "quote": "Validate redirect URIs – Must match exactly with Developer Portal settings",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F13",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The r_verify scope returns only verification categories, while r_verify_details returns full metadata.",
+      "quote": "r_verify returns only verification categories (e.g., [\"IDENTITY\", \"WORKPLACE\"]), while r_verify_details returns full metadata including verified names",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F14",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "Members must explicitly grant consent via the OAuth 2.0 authorization flow before data access.",
+      "quote": "Members must explicitly grant consent via LinkedIn's OAuth 2.0 authorization flow before your app can access their verification data.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F15",
+      "topic": "cost",
+      "signal": "none",
+      "claim": "The Lite tier is free and suitable for SMBs and startups.",
+      "quote": "Lite: Ready for production with basic verification data. No cost, suitable for SMBs and startups.",
+      "sourceId": "S3",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F16",
+      "topic": "requirement",
+      "signal": "partner_program",
+      "claim": "Access to the Plus tier requires submitting a partnership request to LinkedIn's Business Development team.",
+      "quote": "To request access to Verified on LinkedIn Plus, submit a partnership request. A member of LinkedIn's Business Development team will review",
+      "sourceId": "S3",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F17",
+      "topic": "step",
+      "signal": "partner_program",
+      "claim": "Create a developer application in the LinkedIn Developer Portal before requesting Plus tier access.",
+      "quote": "✅ **Developer application created** in LinkedIn Developer Portal",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F18",
+      "topic": "requirement",
+      "signal": "partner_program",
+      "claim": "Plus tier access requires approval from LinkedIn Business Development.",
+      "quote": "Plus tier access requires approval from LinkedIn Business Development.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F19",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Add an HTTPS redirect URI in the app’s Auth tab, e.g., https://yourapp.com/auth/linkedin/callback.",
+      "quote": "Add your redirect URI (e.g., `https://yourapp.com/auth/linkedin/callback`)",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F20",
+      "topic": "scopes",
+      "signal": "privacy_policy_required",
+      "claim": "Request all four required OAuth scopes for Plus tier: r_verify_details, r_profile_basicinfo, r_primary_current_experience, r_most_recent_education.",
+      "quote": "Verify all 4 scopes are requested: `r_verify_details`, `r_profile_basicinfo`, `r_primary_current_experience`, `r_most_recent_education`",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F21",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Redirect members to LinkedIn’s authorization endpoint with response_type=code and the required scopes.",
+      "quote": "Redirect the member to LinkedIn's authorization page with **all required scopes**: `GET https://www.linkedin.com/oauth/v2/authorization ... &scope=r_verify_details%20r_profile_basicinfo%20r_primary_current_experience%20r_most_recent_education`",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F22",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Verify Plus tier approval in the Developer Portal’s Products tab before moving to production.",
+      "quote": "Verify Plus tier approval with LinkedIn Business Development",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F23",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Exchange the authorization code for an access token using the token endpoint.",
+      "quote": "curl -X POST 'https://www.linkedin.com/oauth/v2/accessToken' ... -d 'code={AUTHORIZATION_CODE}' ...",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F24",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "Enable the Verified on LinkedIn Plus product for the application after approval.",
+      "quote": "✅ **Verified on LinkedIn Plus product** enabled for your application",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F25",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Create the app in LinkedIn Developer Portal and enter name, page, privacy policy URL and logo",
+      "quote": "developer.linkedin.com → My apps → Create app. Enter the App name, LinkedIn Page (company page name or URL), Privacy policy URL and a logo, accept the terms and create the app.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F26",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Page association verification can take up to 30 days for the super admin to approve or deny",
+      "quote": "The super admin has 30 days to approve or deny it. Certain products and functionality require this verification.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "daysMin": 30,
+      "daysMax": 30,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F27",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Open permissions are openid, profile, email and w_member_social and need no special approval",
+      "quote": "LinkedIn's open permissions are only `openid`, `profile`, `email` and `w_member_social`. Other permissions and partner programs require an application.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F28",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Permissions beyond the open ones, such as advertising API, require separate LinkedIn approval",
+      "quote": "Anything beyond the open permissions — the advertising API, for example — requires separate approval from LinkedIn.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F29",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Authorized redirect URLs must be HTTPS callback addresses",
+      "quote": "On the Auth tab add your HTTPS callback address to Authorized redirect URLs.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F30",
+      "topic": "test_mode",
+      "signal": "test_user_cap",
+      "claim": "When no scopes are specified, the default open scopes are used",
+      "quote": "“Scope'lar” (Scopes) is optional: when empty, `openid profile email w_member_social` is used.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F31",
+      "topic": "cost",
+      "signal": "none",
+      "claim": "All open permissions are self‑serve and available to all developers without cost",
+      "quote": "Both are self‑serve and available to all developers.",
+      "sourceId": "S6",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F32",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "Authorization codes expire after 30 minutes if not exchanged promptly",
+      "quote": "The authorization code isn't exchanged right away — it expires after 30 minutes.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F33",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "LinkedIn must review and approve the app before it can be used by real users",
+      "quote": "LinkedIn decides every approval",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F34",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "LinkedIn’s review of an app can take 10–20 days",
+      "quote": "LinkedIn's review takes 10–20 days (less or more)",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "daysMin": 10,
+      "daysMax": 20,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F35",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "The redirect URL in the authorization request must match one registered on the app",
+      "quote": "The redirect URL sent in the authorization request must match one registered on the app",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F36",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Adding a product to the app is not the same as the member granting a scope",
+      "quote": "Adding a product to the app is not the same as the member granting a scope",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F37",
+      "topic": "requirement",
+      "signal": "privacy_policy_required",
+      "claim": "The app creation form asks for a privacy policy URL and a logo",
+      "quote": "The app creation form asks for a privacy policy URL and a logo that members see when they authorize your app",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F38",
+      "topic": "requirement",
+      "signal": "domain_verification",
+      "claim": "The company you select acts as the publisher of the app and must be associated with a LinkedIn Page",
+      "quote": "For certain products, LinkedIn requires the app to be associated with a Page. The company you select acts as the publisher of the app",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F39",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "The redirect URL must be registered on the app to avoid sign‑in failure",
+      "quote": "The redirect URL sent in the authorization request must match one registered on the app, or sign‑in fails before it starts",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F40",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "LinkedIn evaluates certain products case by case with no fixed timeline",
+      "quote": "LinkedIn evaluates them case by case with no fixed timeline",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F41",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If you connect this app through Composio, add Composio's callback URL to your OAuth app's allowed redirect URIs: https://backend.composio.dev/api/v1/auth-apps/add",
+      "quote": "oauth_redirect_uri default: https://backend.composio.dev/api/v1/auth-apps/add",
+      "sourceId": "COMPOSIO",
+      "evidence": "sourced"
+    },
+    {
+      "id": "H1",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "Sign In with LinkedIn using OpenID Connect and Share on LinkedIn are open permissions you add yourself from the Products tab.",
+      "quote": "may be added via self-service through the LinkedIn Developer Portal, under the Products tab on your application page",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H2",
+      "topic": "review",
+      "signal": "partner_program",
+      "claim": "Most other permissions, such as Marketing, Sales and Talent APIs, need explicit approval from LinkedIn, often through a partner program.",
+      "quote": "Most permissions and partner programs require explicit approval from LinkedIn.",
+      "sourceId": "H1",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H3",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Redirect URLs must be absolute URLs.",
+      "quote": "URLs must be absolute",
+      "sourceId": "H2",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/zh-cn/linkedin/shared/authentication/authorization-code-flow?view=li-lts-2026-11",
+      "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+      "title": "Send an app verification request for a LinkedIn Page | LinkedIn Help",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/faq",
+      "title": "Verified on LinkedIn - FAQ - LinkedIn | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/upgrade-to-lite-tier",
+      "title": "Verified on LinkedIn – Lite Tier - LinkedIn | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/plus-tier/quickstart",
+      "title": "Plus Tier Quickstart - LinkedIn | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://socialift.uz/en/docs/linkedin-app-setup",
+      "title": "LinkedIn Developer App: Client ID, Secret and Scopes | Socialift",
+      "official": false
+    },
+    {
+      "id": "S7",
+      "url": "https://singhamandeep.com/linkedin-api-setup-service",
+      "title": "LinkedIn API Setup Service, Including OAuth 2.0",
+      "official": false
+    },
+    {
+      "id": "COMPOSIO",
+      "url": "https://docs.composio.dev/toolkits/linkedin",
+      "title": "Composio toolkit API: LinkedIn",
+      "official": true
+    },
+    {
+      "id": "COMPOSIO-DOCS",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "title": "Composio docs: managed app vs your own app",
+      "official": true
+    },
+    {
+      "id": "H1",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "title": "LinkedIn: Getting access",
+      "official": true
+    },
+    {
+      "id": "H2",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "title": "LinkedIn: Authorization code flow",
+      "official": true
+    }
+  ],
+  "stats": {
+    "searches": 5,
+    "pagesRead": 7,
+    "llmCalls": 8,
+    "seconds": 19,
+    "droppedQuotes": 4
+  },
+  "checks": [
+    {
+      "evidence": "sourced",
+      "note": "Hand checked against LinkedIn's docs on learn.microsoft.com (updated May and June 2026) on 8 Dec 2026."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Kept Gated: sign in and posting are self serve, but anything beyond that needs LinkedIn's approval."
+    },
+    {
+      "evidence": "uncertain",
+      "note": "The agent's steps mention a \"Plus tier\" from community guides. We could not confirm that name on LinkedIn's own pages."
+    },
+    {
+      "evidence": "uncertain",
+      "note": "Could not confirm on an official page that every app must be verified by a LinkedIn Company Page admin, which several guides state. Whether http://localhost redirects are allowed is also not stated."
+    }
+  ]
+}

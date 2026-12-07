@@ -50,7 +50,14 @@ export function scoreGuide(facts: Fact[], officialIds: Set<string>) {
     Gated: "1 to 2 hours to apply, then a business case",
   };
 
-  const timed = usable.filter((f) => f.topic === "review_time" && (f.daysMin != null || f.daysMax != null));
+  // Review times: any verified fact that states a duration for a review, verification, or assessment.
+  const timed = verified.filter(
+    (f) =>
+      (f.daysMin != null || f.daysMax != null) &&
+      !/\b(every|annual|annually|recertif|reverif|renew|expire|valid for)/i.test(f.claim) &&
+      (f.topic === "review_time" || ["review_required", "security_assessment", "business_verification"].includes(f.signal)),
+  );
+  const timedOfficial = timed.some((f) => officialIds.has(f.sourceId ?? ""));
   let approvalWait: string;
   let waitEvidence: Evidence;
   let basis: string;
@@ -61,7 +68,9 @@ export function scoreGuide(facts: Fact[], officialIds: Set<string>) {
     const hi = Math.max(...maxs);
     approvalWait = lo === hi ? `about ${fmtDays(lo)}` : `${fmtDays(lo)} to ${fmtDays(hi)}`;
     waitEvidence = timed.some((f) => f.evidence === "tested") ? "tested" : "sourced";
-    basis = "From review times stated in the sources below.";
+    basis = timedOfficial
+      ? "From review times stated in the sources below."
+      : "From review times reported by developers (community sources), not the provider.";
   } else {
     const est: Record<Level, string> = {
       Easy: "none, usable right away",

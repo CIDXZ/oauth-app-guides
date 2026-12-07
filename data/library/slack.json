@@ -1,0 +1,706 @@
+{
+  "slug": "slack",
+  "appName": "Slack",
+  "input": "Slack",
+  "mode": "library",
+  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "summary": "Slack is self serve. You can create an app, get its client ID and secret, and let any workspace install it without a review. The catch is that public distribution requires HTTPS redirect URLs, and only the optional Slack Marketplace listing goes through Slack's review, which can take weeks.",
+  "composio": {
+    "found": true,
+    "slug": "slack",
+    "name": "Slack",
+    "managedOAuth": true,
+    "oauthSupported": true,
+    "authModes": [
+      "OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "managedScopes": [
+      "calls:read",
+      "calls:write",
+      "channels:history",
+      "channels:read",
+      "channels:write",
+      "chat:write",
+      "dnd:read",
+      "dnd:write",
+      "emoji:read",
+      "files:read",
+      "files:write",
+      "groups:history"
+    ],
+    "docsUrl": "https://api.slack.com/",
+    "logo": "https://logos.composio.dev/api/slack"
+  },
+  "needOwnApp": {
+    "verdict": "Not to get started. Composio already has a managed OAuth app for Slack, so your users can connect today. Register your own app when any of these apply:",
+    "reasons": [
+      "You want your own app name and logo on the OAuth consent screen.",
+      "You need scopes the managed app does not request.",
+      "You are hitting rate limits on the shared managed app.",
+      "You need faster polling triggers.",
+      "You connect to a custom or self hosted instance of the app."
+    ]
+  },
+  "difficulty": {
+    "level": "Easy",
+    "why": [
+      "Self serve app and credentials in minutes, no review (tested).",
+      "Distributing to other workspaces is a checklist, not a review (tested).",
+      "Only a Slack Marketplace listing is reviewed, which is optional."
+    ]
+  },
+  "time": {
+    "handsOn": "10 to 20 minutes",
+    "approvalWait": "none for public distribution; Marketplace listing up to about 10 weeks if you want one",
+    "waitEvidence": "tested",
+    "basis": "Our setup attempt, plus Slack's Marketplace review guide for the optional listing."
+  },
+  "blockers": [
+    {
+      "text": "Any http:// redirect URL blocks public distribution until you remove it.",
+      "factIds": [
+        "T2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "The redirect_uri your app sends must match a configured Redirect URL.",
+      "factIds": [
+        "F11"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Requesting a scope that is not approved makes installation fail with unapproved_scope.",
+      "factIds": [
+        "F13"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "A Marketplace listing (optional) needs 10 active workspaces and can take up to 10 weeks to review.",
+      "factIds": [
+        "F1",
+        "F4"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Create an app at api.slack.com/apps",
+      "detail": "Start from scratch or paste a manifest, and pick a development workspace. Slack now also offers a coding agent setup option.",
+      "who": "both",
+      "factIds": [
+        "T5",
+        "T1"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Copy the client ID and secret",
+      "detail": "They are on Basic Information as soon as the app exists.",
+      "who": "you",
+      "factIds": [
+        "T1"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Add Composio's redirect URL under OAuth & Permissions",
+      "detail": "Use HTTPS only. An http:// URL saves fine but blocks public distribution later.",
+      "who": "agent",
+      "factIds": [
+        "T2",
+        "F10",
+        "F38"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Add the bot scopes your agent needs",
+      "detail": "For example chat:write or channels:read. The app can do nothing beyond its scopes.",
+      "who": "both",
+      "factIds": [
+        "T4",
+        "F8"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Paste the client ID and secret into a Composio auth config",
+      "detail": "Only needed if you use your own app instead of Composio's managed Slack app.",
+      "who": "you",
+      "factIds": [
+        "F38"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Activate Public Distribution",
+      "detail": "Complete the 4 item checklist so any workspace can install the app. No review is involved.",
+      "who": "you",
+      "factIds": [
+        "T3",
+        "T2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Optional: submit to the Slack Marketplace",
+      "detail": "Only if you want a public listing. It needs 10 active workspaces and a two stage review.",
+      "who": "you",
+      "factIds": [
+        "F1",
+        "F3",
+        "F4"
+      ],
+      "evidence": "sourced"
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Creating the app and getting a client ID and secret took about 2 minutes. Both appear right away under Basic Information, with no review.",
+      "factIds": [
+        "T1"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Slack saves an http://localhost redirect URL without complaint, but the Public Distribution checklist then says \"We require apps that are distributed to use HTTPS\". Removing the localhost URL cleared it.",
+      "factIds": [
+        "T2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Public distribution (any workspace can install) is a 4 item checklist with no review: features, redirect URLs, no hard coded tokens, HTTPS. Only a Slack Marketplace listing goes through Slack's review. We did not activate distribution.",
+      "factIds": [
+        "T3"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Slack's create dialog offers \"With a coding agent\" and \"Paste a manifest\" options, so an agent can produce the whole app config. In our automated attempt the pasted manifest was not picked up and the app was created with the default name, so an agent should verify the result after creating.",
+      "factIds": [
+        "T5"
+      ],
+      "evidence": "tested"
+    }
+  ],
+  "agentCan": [],
+  "youDo": [],
+  "openQuestions": [],
+  "facts": [
+    {
+      "id": "F1",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "An app must be installed on at least ten active workspaces before submission.",
+      "quote": "Your app has been installed on 10 or more active workspaces",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F2",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Slack will review the app before it can be listed in the Marketplace.",
+      "quote": "We request that your submitted app be in a production-ready state and that you provide us with test account credentials needed to access your service",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F3",
+      "topic": "review_time",
+      "signal": "none",
+      "claim": "The preliminary review can take up to ten business days.",
+      "quote": "the preliminary part of the review takes up to 10 business days to receive feedback",
+      "sourceId": "S1",
+      "evidence": "sourced",
+      "daysMin": 10,
+      "daysMax": 10
+    },
+    {
+      "id": "F4",
+      "topic": "review_time",
+      "signal": "none",
+      "claim": "The functional review can take up to ten weeks for new submissions and six weeks for resubmissions.",
+      "quote": "feedback from this part of the review generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes",
+      "sourceId": "S1",
+      "evidence": "sourced",
+      "daysMin": 42,
+      "daysMax": 70
+    },
+    {
+      "id": "F5",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Apps cannot request legacy or restricted scopes such as identity.*, workflow.steps:execute, or admin.*.",
+      "quote": "you’ll also need to ensure that your app does not request legacy/restricted scopes, scopes that provide extensive access to workspace data, or coded workflow scopes (e.g. identity.*, workflow.steps:execute, read, post, client, admin.*, search:read, triggers:*)",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F6",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "After approval, any changes to scopes or redirect URIs must be resubmitted and published.",
+      "quote": "any updates you make in your app that may be affected by your Slack app configuration (such as scope changes or updated redirect URIs) will not work until you have submitted and published the changes",
+      "sourceId": "S1",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F7",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "You choose the scopes your app needs when configuring it, then request them during installation through the OAuth flow.",
+      "quote": "You choose the scopes your app needs when configuring it, then request them during installation through the OAuth flow.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F8",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "An app has no access by default; it can only do what its scopes allow.",
+      "quote": "An app has no access by default. It can only do what its scopes allow.",
+      "sourceId": "S2",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F9",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "The redirect_uri used in the OAuth flow must use HTTPS.",
+      "quote": "The `redirect_uri` must use HTTPS.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F10",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "A Redirect URL configured in App Management must also use HTTPS.",
+      "quote": "A Redirect URL must also use HTTPS.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F11",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "The redirect_uri parameter must match a configured Redirect URL.",
+      "quote": "bad_redirect_uri: Occurs when there are multiple `redirect_url` parameter values configured and they do not match.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F12",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Users can choose which optional scopes to grant during installation.",
+      "quote": "During installation, users are presented with the optional scopes the admin has pre-approved and can choose which ones to grant.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F13",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "If a requested scope is not approved, installation fails with an unapproved_scope error.",
+      "quote": "unapproved_scope: Occurs if attempting to install a published app for which the requested scopes aren't approved either because they're still in review for that app, or they weren't yet submitted for review by the app developer.",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F14",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Requesting a non-existent or conflicting scope results in an invalid_scope error.",
+      "quote": "invalid_scope: Occurs if requesting a non-existent scope or requesting a set of scopes that are in conflict with each other (e.g. SIWS user scopes cannot be combined with non-SIWS user scopes).",
+      "sourceId": "S4",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F15",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Slack reviews your app before it can be listed in the Marketplace.",
+      "quote": "During the review, we’ll check that your app follows the guidelines below, which you’ll see summarized when you submit your app.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F16",
+      "topic": "gotcha",
+      "signal": "privacy_policy_required",
+      "claim": "A clear privacy policy page is mandatory for all Marketplace apps.",
+      "quote": "All Slack Marketplace apps must include a clear privacy policy that details how third‑party data is handled and this page should be accessible on your app’s landing page.",
+      "sourceId": "S5",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F17",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Optional scopes must relate to testable functionality and include a clear reason.",
+      "quote": "The same rules that apply to required scopes also apply to optional scopes: they must relate to functionality we can test, and you should provide a clear reason for each one.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F18",
+      "topic": "scopes",
+      "signal": "review_required",
+      "claim": "Requests for extensive data access trigger an enhanced review.",
+      "quote": "If you’re requesting scopes that provide extensive access to workspace data or allow the bot to add itself to private conversations, your submission will be subject to an enhanced review, to reduce the risk of unexpected behavior.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F19",
+      "topic": "gotcha",
+      "signal": "security_assessment",
+      "claim": "Slack may perform an advanced security review after submission.",
+      "quote": "Our team may also perform an advanced security review at any point after an app is submitted to the Slack Marketplace.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F20",
+      "topic": "cost",
+      "signal": "paid_account",
+      "claim": "Developers can charge users for their Slack apps.",
+      "quote": "Slack allows you to charge users for your app. If you do so, you should handle payments securely and provide transparent information on your billing policy.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F21",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "OAuth endpoints must verify requests using signed secrets or mutual TLS.",
+      "quote": "Before your server responds to a request, you must verify that any requests received at these endpoints are authentic by using signed secrets or mutual TLS.",
+      "sourceId": "S5",
+      "evidence": "sourced"
+    },
+    {
+      "id": "F22",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Slack runs a preliminary review and then a functional review before an app can be listed on the Marketplace.",
+      "quote": "For the public Slack Marketplace, Slack runs a preliminary review (up to 10 business days) and then a functional review (up to 10 weeks for new apps, 6 weeks for changes).",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "daysMin": 10,
+      "daysMax": 70,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F23",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The preliminary review can take up to 10 business days.",
+      "quote": "The preliminary review takes up to 10 business days.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "daysMin": 10,
+      "daysMax": 10,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F24",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The functional review for a new app can take up to 10 weeks.",
+      "quote": "A reviewer then installs the app and tests it. This stage takes up to 10 weeks for a new app and up to 6 weeks when a published app resubmits changes.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "daysMin": 70,
+      "daysMax": 70,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F25",
+      "topic": "review_time",
+      "signal": "review_required",
+      "claim": "The functional review for changes to a published app can take up to 6 weeks.",
+      "quote": "A reviewer then installs the app and tests it. This stage takes up to 10 weeks for a new app and up to 6 weeks when a published app resubmits changes.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "daysMin": 42,
+      "daysMax": 42,
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F26",
+      "topic": "requirement",
+      "signal": "privacy_policy_required",
+      "claim": "Apps must provide a privacy policy.",
+      "quote": "Slack expects the app to be production-ready, publicly available and tested end to end, including uninstalling it.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F27",
+      "topic": "requirement",
+      "signal": "https_redirect",
+      "claim": "Apps must use HTTPS for endpoints.",
+      "quote": "Only apps submitted to the Marketplace go through Slack's review, which covers scopes, endpoint security such as TLS and request signing, and data access.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F28",
+      "topic": "requirement",
+      "signal": "test_user_cap",
+      "claim": "Apps must include test credentials for any third‑party services they connect to.",
+      "quote": "Submissions also need test credentials (including for any third‑party service the app connects to) and, for new apps, a demo video.",
+      "sourceId": "S6",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F29",
+      "topic": "requirement",
+      "signal": "domain_verification",
+      "claim": "Apps must be publicly available and tested end to end.",
+      "quote": "Slack expects the app to be production-ready, publicly available and tested end to end, including uninstalling it.",
+      "sourceId": "S6",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F30",
+      "topic": "where",
+      "signal": "none",
+      "claim": "Internal apps are restricted to the workspace they were created in and have no OAuth flow.",
+      "quote": "There is no OAuth flow for an internal app: the bot token is retrieved directly from the app's Install App page in the Slack UI and configured as an environment variable.",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F31",
+      "topic": "review",
+      "signal": "none",
+      "claim": "Internal apps require no Slack review before deployment.",
+      "quote": "Internal apps can be created and deployed in minutes and require no Slack review.",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F32",
+      "topic": "review",
+      "signal": "review_required",
+      "claim": "Standard scope apps must pass a standard App Directory review before public launch.",
+      "quote": "Standard scope apps … go through a standard App Directory review. The review team tests the installation flow, verifies core functionality, checks that each requested scope is demonstrably used …",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F33",
+      "topic": "review",
+      "signal": "security_assessment",
+      "claim": "Apps requesting sensitive scopes undergo a Security Review that can take four to eight weeks.",
+      "quote": "Apps requesting sensitive scopes … go through a Security Review … Security Reviews can take four to eight weeks on first submission, with additional cycles if the initial submission has issues.",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "daysMin": 28,
+      "daysMax": 56,
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F34",
+      "topic": "gotcha",
+      "signal": "privacy_policy_required",
+      "claim": "Missing a privacy policy URL is a common reason for first‑submission rejection.",
+      "quote": "Common first-submission rejection causes: broken OAuth redirect, missing privacy policy URL, scope descriptions that do not match actual app behavior…",
+      "sourceId": "S7",
+      "evidence": "sourced",
+      "note": "Community source, not the provider's own docs."
+    },
+    {
+      "id": "F35",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "A broken OAuth redirect URI will cause the app to be rejected during review.",
+      "quote": "Common first-submission rejection causes: broken OAuth redirect…",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F36",
+      "topic": "step",
+      "signal": "none",
+      "claim": "The state parameter must be validated in the OAuth redirect handler to prevent CSRF attacks.",
+      "quote": "The state parameter in step one is not optional for production apps… Skipping state validation means a malicious actor can complete an OAuth flow…",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F37",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Scopes are additive and adding a new scope requires reinstalling the app in each workspace.",
+      "quote": "Adding a new scope to the manifest does not retroactively update installed tokens — the app must be reinstalled … to receive a token with the expanded scope set.",
+      "sourceId": "S7",
+      "evidence": "uncertain",
+      "note": "The quote could not be found on the page, so this is unconfirmed."
+    },
+    {
+      "id": "F38",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "If you connect this app through Composio, add Composio's callback URL to your OAuth app's allowed redirect URIs: https://backend.composio.dev/api/v1/auth-apps/add",
+      "quote": "oauth_redirect_uri default: https://backend.composio.dev/api/v1/auth-apps/add",
+      "sourceId": "COMPOSIO",
+      "evidence": "sourced"
+    },
+    {
+      "id": "T1",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Creating the app and getting a client ID and secret took about 2 minutes. Both appear right away under Basic Information, with no review.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T2",
+      "topic": "redirect",
+      "signal": "https_redirect",
+      "claim": "Slack saves an http://localhost redirect URL without complaint, but the Public Distribution checklist then says \"We require apps that are distributed to use HTTPS\". Removing the localhost URL cleared it.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T3",
+      "topic": "review",
+      "signal": "none",
+      "claim": "Public distribution (any workspace can install) is a 4 item checklist with no review: features, redirect URLs, no hard coded tokens, HTTPS. Only a Slack Marketplace listing goes through Slack's review. We did not activate distribution.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T4",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "Adding the bot scope chat:write under OAuth & Permissions worked immediately, with no approval.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T5",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "Slack's create dialog offers \"With a coding agent\" and \"Paste a manifest\" options, so an agent can produce the whole app config. In our automated attempt the pasted manifest was not picked up and the app was created with the default name, so an agent should verify the result after creating.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    }
+  ],
+  "sources": [
+    {
+      "id": "TEST",
+      "url": "https://github.com/CIDXZ/oauth-app-guides/blob/main/docs/setup-attempts.md",
+      "title": "Our setup attempt, 8 Dec 2026 (notes)",
+      "official": true
+    },
+    {
+      "id": "S1",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "title": "Slack Marketplace review process | Slack Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.slack.dev/reference/scopes",
+      "title": "Scopes | Slack Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.slack.dev/legacy/legacy-authentication/legacy-oauth-scopes",
+      "title": "Legacy OAuth scopes | Slack Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+      "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S5",
+      "url": "https://api.slack.com/slack-marketplace/guidelines",
+      "title": "Slack Marketplace app guidelines and requirements | Slack Developer Docs",
+      "official": true
+    },
+    {
+      "id": "S6",
+      "url": "https://clawbase.to/blog/slack-app-approval-process",
+      "title": "Slack App Approval Process: How It Works in 2026 | ClawBase",
+      "official": false
+    },
+    {
+      "id": "S7",
+      "url": "https://www.resumelens.org/blog/slack/slack-oauth-and-app-distribution",
+      "title": "Slack OAuth Scopes + App Distribution — Internal Apps, Marketplace, and the Approval Story — ResumeLens Slack Blog",
+      "official": false
+    },
+    {
+      "id": "COMPOSIO",
+      "url": "https://docs.composio.dev/toolkits/slack",
+      "title": "Composio toolkit API: Slack",
+      "official": true
+    },
+    {
+      "id": "COMPOSIO-DOCS",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "title": "Composio docs: managed app vs your own app",
+      "official": true
+    }
+  ],
+  "stats": {
+    "searches": 5,
+    "pagesRead": 7,
+    "llmCalls": 8,
+    "seconds": 20,
+    "droppedQuotes": 6
+  },
+  "checks": [
+    {
+      "evidence": "tested",
+      "note": "Created a test app in a sandbox workspace on 8 Dec 2026, added Composio's redirect URL and the chat:write scope, and walked the Public Distribution checklist without activating it."
+    },
+    {
+      "evidence": "tested",
+      "note": "Corrected: the agent rated Slack Hard because one blog says sensitive scopes need a security review. For a normal integration (public distribution, standard scopes) there is no review at all. Review only applies to Marketplace listing, which Composio users do not need."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Kept from sources: Marketplace review can take up to 10 business days (preliminary) and up to 10 weeks (functional) for new apps."
+    },
+    {
+      "evidence": "tested",
+      "note": "Corrected: a community guide (F32) says standard scope apps must pass an App Directory review before public launch. Our attempt showed public distribution only needs the checklist."
+    },
+    {
+      "evidence": "tested",
+      "note": "Corrected: the agent's first draft described the Marketplace submission path (10 active workspaces, two stage review) as if every integration needed it, and none of its steps cited a fact, so all were shown as Uncertain. The steps below were rewritten from the test and the sourced facts."
+    }
+  ]
+}
