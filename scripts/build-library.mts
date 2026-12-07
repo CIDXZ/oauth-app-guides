@@ -72,7 +72,7 @@ const PATCHES: Patch[] = [
         "Only a Slack Marketplace listing is reviewed, which is optional.",
       ],
     },
-    time: { handsOn: "10 to 20 minutes", approvalWait: "none for public distribution; Marketplace listing up to about 10 weeks if you want one", waitEvidence: "tested", basis: "Our setup attempt, plus Slack's Marketplace review guide for the optional listing." },
+    time: { handsOn: "10 to 20 minutes", approvalWait: "none", waitEvidence: "tested", basis: "No review to distribute (tested). An optional Slack Marketplace listing can take up to about 10 weeks." },
   },
   {
     slug: "gmail",

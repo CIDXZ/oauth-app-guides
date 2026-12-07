@@ -41,7 +41,9 @@ export default function Home() {
               </span>
             </div>
             <p className="mt-2 text-sm text-zinc-600">
-              {g.time.handsOn} hands on · wait {g.time.approvalWait}
+              <span className="font-medium text-zinc-800">Hands on:</span> {g.time.handsOn}
+              <br />
+              <span className="font-medium text-zinc-800">Wait:</span> {g.time.approvalWait}
             </p>
             <p className="mt-1 text-xs text-zinc-500">
               {g.composio.managedOAuth ? "Composio managed app available" : "Bring your own OAuth app"}
