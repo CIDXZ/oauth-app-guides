@@ -1,6 +1,6 @@
 # Setup attempts (8 Dec 2026)
 
-These are the real setup attempts behind every "Tested" label in the library. They were run with a browser automation agent (Playwright) on my own accounts. Every test app was left in test mode, nothing was published, and all of them will be deleted after review.
+These are the real setup attempts behind every "Tested" label in the library. They were run with a browser automation agent (Playwright) on my own accounts. Nothing was published. The Slack app and the Google project are still in test mode and will be deleted after review; the GitHub app was deleted right after its test, and no LinkedIn app was saved.
 
 ## Slack (sandbox workspace)
 
@@ -44,6 +44,21 @@ What this changed in the guide: confirmed Hard for Gmail (restricted scope), add
 
 What this changed in the guide: confirmed Easy with a tested, working Composio connection. It also removed the draft's "define scopes in the app" and "deploy to production" steps, which do not exist on GitHub, and showed that expiring tokens are already the default ahead of the January 2027 deadline.
 
+## LinkedIn (create app form only)
+
+We opened the real create app form on a personal account and stopped before saving, because saving ties an app to a LinkedIn Page for good.
+
+| Step | What happened |
+|---|---|
+| Form | App name, LinkedIn Page, privacy policy URL, logo, and "I have read and agree to these terms" for the API Terms of Use. The page and the logo are required; the privacy policy URL is optional. |
+| LinkedIn Page | "This cannot be a member profile page." For third party developers, "Verification can be done by a Page Admin." For individual developers, "API products available to individual developers have a default Company page associated with them and you must select that default Company page to proceed." |
+| Page search | Typing "LinkedIn Developer" listed several look alike pages ("LinkedIn Developer", "Linkedin-Developers", "Linkedin Developer Testing", "LinkedIn Developers Page"). The form does not mark which is LinkedIn's default page. |
+| Help page | "Your page super admin has 30 days to approve the request to associate an app with a LinkedIn Page." Apps "cannot be transferred to another page." |
+| Result | No app was saved. The developer portal still shows "Ready to create your first app?" |
+
+What this changed in the guide: resolved the Company Page question (needed, approved by the page's super admin, or LinkedIn's default page for individuals), added the permanent page link and the look alike page trap, and replaced the draft's unconfirmed "Plus tier" steps.
+
 ## Not tested
 
-- LinkedIn, Spotify, X: hand checked against official docs, not attempted. Spotify development mode now needs a Premium owner account and X charges per API call, so both would have needed paid accounts.
+- Spotify, X: hand checked against official docs, not attempted. Spotify development mode now needs a Premium owner account and X charges per API call, so both would have needed paid accounts.
+- LinkedIn: whether http://localhost redirect URLs work needs a saved app, so it is still unconfirmed.

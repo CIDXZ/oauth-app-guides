@@ -31,7 +31,7 @@ Every stage streams to the page, so you can watch the agent work. A guide takes 
 
 ## How the guidance was checked
 
-- **Setup attempts** ([docs/setup-attempts.md](docs/setup-attempts.md)): created a real GitHub OAuth app and connected it to Composio end to end (authorized, then made a test API call), a real Slack app, and a real Google Cloud OAuth client with a restricted Gmail scope. All were done with browser automation on my own accounts and left in test mode. The GitHub app has already been deleted.
+- **Setup attempts** ([docs/setup-attempts.md](docs/setup-attempts.md)): created a real GitHub OAuth app and connected it to Composio end to end (authorized, then made a test API call), a real Slack app, and a real Google Cloud OAuth client with a restricted Gmail scope. For LinkedIn I filled in the real create app form up to the save button, without saving. All were done with browser automation on my own accounts and left in test mode. The GitHub app has already been deleted.
 - **Hand checks**: every library guide's key claims were checked against the provider's official pages. The results are on each guide under "What we checked by hand".
 - **Spot check of live guides**: ran the live agent twice on six apps reviewers are likely to try (Notion, HubSpot, Salesforce, Discord, Jira, Microsoft Outlook) and checked every rating against the facts behind it. This found five general scoring bugs, listed below. After the fixes, both runs give the same ratings even though they read different pages: Notion, Salesforce, Discord, Jira and Outlook Easy, and HubSpot Medium (domain verification). `scripts/rescore.mts` re-applies the rules to saved guides, so rule changes can be compared on the same evidence.
 - The library is built by `scripts/build-library.mts`: agent draft, plus tested facts, plus hand checked facts, plus corrections.
@@ -47,6 +47,7 @@ Every stage streams to the page, so you can watch the agent work. A guide takes 
 | Gmail | (not found) | Test user cap of 100 is counted over the app's lifetime; uploading a logo forces verification; client secret is shown only once | Setup attempt |
 | GitHub | One callback URL | Up to 10. Also, new apps get only expiring tokens from 5 Jan 2027 | Official docs |
 | GitHub | Define scopes in the app, then deploy it to production | The app has no scope setting (Composio sets scopes in the authorize request) and no production step. Expiring 8 hour tokens are already the default | Setup attempt |
+| LinkedIn | Apply for a "Plus tier"; unclear if a Company Page is needed | No Plus tier found on LinkedIn's pages. A LinkedIn Page is required and its super admin approves the app within 30 days; individuals pick LinkedIn's default page, and the choice is permanent | Create app form and LinkedIn Help |
 | Spotify | 5 or 25 user cap (sources disagreed) | 5 users; 25 is the Client ID limit. Since May 2025 only registered businesses with 250k+ monthly users can go live | Official docs |
 | X | Easy, approval within hours | Pay per API call with no free tier. Raised to Medium | Official docs |
 | Composio | Callback `/api/v1/auth-apps/add` | Composio's white labeling page recommends `/api/v3/toolkits/auth/callback` and calls the v1 path legacy but supported. Guides show what Composio's API returns for each toolkit. Our GitHub test used the v1 path and connected fine | Docs comparison |
@@ -74,7 +75,7 @@ Early runs also counted third party sites as "official" (twitterapi.io, a user's
 
 ## Limitations
 
-- Only GitHub, Slack and Google were attempted for real. Spotify and X would need paid accounts; LinkedIn's gated products need a business case.
+- Only GitHub, Slack and Google were set up for real, and LinkedIn up to the save button. Spotify and X would need paid accounts, and LinkedIn's gated products need a business case.
 - Live guides depend on what search finds. Two runs can read different pages and give slightly different facts. Library guides are the checked versions.
 - Quote checking proves a sentence is on the page, not that the model read it correctly. Signals from a single community source do not change the rating.
 - Review times are rarely published by providers. When no source gives one, the guide says it is an estimate and marks it Uncertain.

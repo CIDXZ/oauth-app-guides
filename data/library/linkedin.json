@@ -49,136 +49,92 @@
   },
   "blockers": [
     {
-      "text": "Missing LinkedIn Page super‑admin approval (30 day window)",
+      "text": "The LinkedIn Page's super admin has not approved the app within 30 days.",
       "factIds": [
-        "F8",
-        "F9"
+        "H4"
       ],
       "evidence": "sourced"
     },
     {
-      "text": "Plus‑tier partnership request denied or not submitted",
+      "text": "Products beyond sign in and sharing are refused without a convincing business case or partner status.",
       "factIds": [
-        "F16",
-        "F18"
+        "H2"
       ],
       "evidence": "sourced"
     },
     {
-      "text": "Redirect URI mismatch causing sign‑in failure",
+      "text": "The wrong page was picked. Apps cannot be moved to another page.",
       "factIds": [
-        "F2",
-        "F12",
-        "F35"
+        "H5",
+        "T3"
       ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Insufficient business case for required scopes",
-      "factIds": [
-        "F11",
-        "F33"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Review time exceeds expected window (up to 4 weeks)",
-      "factIds": [
-        "F34",
-        "F40"
-      ],
-      "evidence": "sourced"
+      "evidence": "tested"
     }
   ],
   "steps": [
     {
       "text": "Create the app in the LinkedIn Developer Portal",
-      "detail": "Enter name, select a company that owns a LinkedIn Page, provide a privacy‑policy URL and a logo.",
+      "detail": "You need an app name, a LinkedIn Page and a logo, and must accept the API Terms of Use. The privacy policy URL can wait.",
       "who": "you",
       "factIds": [
-        "F25",
-        "F37",
-        "F38"
+        "T1"
       ],
-      "evidence": "sourced"
+      "evidence": "tested"
     },
     {
-      "text": "Add an HTTPS redirect URI in the Auth tab",
-      "detail": "e.g. https://yourapp.com/auth/linkedin/callback; the URI must match exactly in requests.",
-      "who": "both",
-      "factIds": [
-        "F19",
-        "F1",
-        "F12",
-        "F29",
-        "F39"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Associate the app with a LinkedIn Page and request page verification",
-      "detail": "The Page super admin receives a unique URL to approve or deny the association.",
+      "text": "Pick the LinkedIn Page carefully",
+      "detail": "Use your company's page, or LinkedIn's default page if you are an individual developer. Several look alike pages show up in search, and the choice is permanent.",
       "who": "you",
       "factIds": [
-        "F7",
-        "F9",
-        "F8",
-        "F26"
+        "T2",
+        "T3",
+        "H5"
       ],
-      "evidence": "sourced"
+      "evidence": "tested"
     },
     {
-      "text": "Apply for the Plus tier and required products",
-      "detail": "In the Products tab request the Verified on LinkedIn Plus product and the four Plus‑tier scopes (r_verify_details, r_profile_basicinfo, r_primary_current_experience, r_most_recent_education).",
-      "who": "both",
-      "factIds": [
-        "F17",
-        "F18",
-        "F20",
-        "F24"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Submit the business case for Plus‑tier review",
-      "detail": "Provide justification for the scopes; LinkedIn will review the app before production access.",
+      "text": "Get the page's super admin to approve the link",
+      "detail": "They have 30 days. If you are the super admin, approve it yourself.",
       "who": "you",
       "factIds": [
-        "F11",
-        "F22",
-        "F33"
+        "H4"
       ],
       "evidence": "sourced"
     },
     {
-      "text": "Wait for page‑admin verification (up to 30 days) and LinkedIn review (10‑20 days)",
-      "detail": "Both approvals are required before moving to production.",
-      "who": "you",
-      "factIds": [
-        "F8",
-        "F34",
-        "F40"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Test the integration in Development tier",
-      "detail": "Only app admins can call the API; use the OAuth flow (response_type=code) and exchange the code for a token before it expires (30 min).",
+      "text": "Add Composio's redirect URL in the Auth tab",
+      "detail": "It must be an absolute URL.",
       "who": "agent",
       "factIds": [
-        "F10",
-        "F21",
-        "F32"
+        "H3",
+        "F41"
       ],
       "evidence": "sourced"
     },
     {
-      "text": "Switch to Production tier after approvals",
-      "detail": "Verify Plus‑tier approval in the Products tab, then enable the app for real users.",
+      "text": "Add the self serve products",
+      "detail": "Sign In with LinkedIn using OpenID Connect and Share on LinkedIn, from the Products tab.",
       "who": "you",
       "factIds": [
-        "F22",
-        "F11"
+        "H1"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Apply for any other product your agent needs",
+      "detail": "Marketing, Sales and Talent APIs need LinkedIn's approval, often through a partner program. Expect to make a business case.",
+      "who": "you",
+      "factIds": [
+        "H2"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "Paste the client ID and secret into a Composio auth config",
+      "detail": "Only if you use your own app instead of Composio's managed LinkedIn app.",
+      "who": "agent",
+      "factIds": [
+        "F41"
       ],
       "evidence": "sourced"
     }
@@ -202,6 +158,41 @@
       "text": "Redirect URLs must be absolute URLs.",
       "factIds": [
         "H3"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "The create app form requires an app name, a LinkedIn Page and a logo, and you must agree to the API Terms of Use. A privacy policy URL is optional at this stage.",
+      "factIds": [
+        "T1"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "The LinkedIn Page cannot be a personal profile. Individual developers must instead select the default Company page that LinkedIn assigns to the API products open to individuals.",
+      "factIds": [
+        "T2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Searching for a page in the form shows several look alike pages (for example \"LinkedIn Developer\" and \"Linkedin-Developers\"), and the form does not mark which one is LinkedIn's default page. Check the exact page name in LinkedIn's docs first, because the choice cannot be changed.",
+      "factIds": [
+        "T3"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "The super admin of the LinkedIn Page you pick must approve linking the app to that page, and has 30 days to do so.",
+      "factIds": [
+        "H4"
+      ],
+      "evidence": "sourced"
+    },
+    {
+      "text": "An app is tied to its LinkedIn Page for good. After a rebrand, merger or page shutdown you have to create new apps.",
+      "factIds": [
+        "H5"
       ],
       "evidence": "sourced"
     },
@@ -690,9 +681,62 @@
       "sourceId": "H2",
       "evidence": "sourced",
       "note": "Added in the hand check."
+    },
+    {
+      "id": "T1",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "The create app form requires an app name, a LinkedIn Page and a logo, and you must agree to the API Terms of Use. A privacy policy URL is optional at this stage.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T2",
+      "topic": "requirement",
+      "signal": "none",
+      "claim": "The LinkedIn Page cannot be a personal profile. Individual developers must instead select the default Company page that LinkedIn assigns to the API products open to individuals.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T3",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "Searching for a page in the form shows several look alike pages (for example \"LinkedIn Developer\" and \"Linkedin-Developers\"), and the form does not mark which one is LinkedIn's default page. Check the exact page name in LinkedIn's docs first, because the choice cannot be changed.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "H4",
+      "topic": "review",
+      "signal": "none",
+      "claim": "The super admin of the LinkedIn Page you pick must approve linking the app to that page, and has 30 days to do so.",
+      "quote": "Your page super admin has 30 days to approve the request to associate an app with a LinkedIn Page.",
+      "sourceId": "H3",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
+    },
+    {
+      "id": "H5",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "An app is tied to its LinkedIn Page for good. After a rebrand, merger or page shutdown you have to create new apps.",
+      "quote": "Apps are permanently associated with a specific LinkedIn Page and cannot be transferred to another page.",
+      "sourceId": "H3",
+      "evidence": "sourced",
+      "note": "Added in the hand check."
     }
   ],
   "sources": [
+    {
+      "id": "TEST",
+      "url": "https://github.com/CIDXZ/oauth-app-guides/blob/main/docs/setup-attempts.md",
+      "title": "Our setup attempt, 8 Dec 2026 (notes)",
+      "official": true
+    },
     {
       "id": "S1",
       "url": "https://learn.microsoft.com/zh-cn/linkedin/shared/authentication/authorization-code-flow?view=li-lts-2026-11",
@@ -758,6 +802,12 @@
       "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
       "title": "LinkedIn: Authorization code flow",
       "official": true
+    },
+    {
+      "id": "H3",
+      "url": "https://www.linkedin.com/help/linkedin/answer/102672",
+      "title": "LinkedIn Help: Associate an app with a LinkedIn Page",
+      "official": true
     }
   ],
   "stats": {
@@ -773,6 +823,14 @@
       "note": "Hand checked against LinkedIn's docs on learn.microsoft.com (updated May and June 2026) on 8 Dec 2026."
     },
     {
+      "evidence": "tested",
+      "note": "Opened LinkedIn's create app form on 8 Dec 2026 and stopped before saving, so no app or page was created. Confirmed a LinkedIn Page and a logo are required and a privacy policy URL is optional at creation."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Resolved: several guides say every app must be verified by a Company Page admin. LinkedIn's help page confirms the page's super admin approves the link (within 30 days), and the form shows individual developers use LinkedIn's default page instead."
+    },
+    {
       "evidence": "sourced",
       "note": "Kept Gated: sign in and posting are self serve, but anything beyond that needs LinkedIn's approval."
     },
@@ -782,7 +840,11 @@
     },
     {
       "evidence": "uncertain",
-      "note": "Could not confirm on an official page that every app must be verified by a LinkedIn Company Page admin, which several guides state. Whether http://localhost redirects are allowed is also not stated."
+      "note": "Whether http://localhost redirect URLs are allowed is still not confirmed. Checking needs a saved app, which we chose not to create on a personal account."
+    },
+    {
+      "evidence": "sourced",
+      "note": "Corrected: the agent's draft steps included applying for a \"Plus tier\" that we could not find on LinkedIn's pages. The steps below were rewritten from the form and LinkedIn's own docs."
     }
   ]
 }
