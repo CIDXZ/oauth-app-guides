@@ -23,16 +23,41 @@ const KNOWN_ROOTS: Record<string, string[]> = {
   youtube: ["google.com"],
   linkedin: ["linkedin.com", "microsoft.com"],
   outlook: ["microsoft.com"],
+  microsoftoutlook: ["microsoft.com"],
+  microsoftteams: ["microsoft.com"],
+  teams: ["microsoft.com"],
+  onedrive: ["microsoft.com"],
+  sharepoint: ["microsoft.com"],
+  jira: ["atlassian.com"],
+  confluence: ["atlassian.com"],
+  trello: ["atlassian.com", "trello.com"],
   instagram: ["facebook.com", "meta.com", "instagram.com"],
   whatsapp: ["facebook.com", "meta.com", "whatsapp.com"],
 };
 const USER_CONTENT_ROOTS = new Set(["github.com", "gitlab.com", "medium.com", "dev.to", "reddit.com", "stackoverflow.com", "substack.com"]);
+// App hosting domains: pages here are mostly AI generated setup guides (some built for this same task), so citing them is circular.
+const GENERATED_HOSTS = /(^|\.)(vercel\.app|netlify\.app|pages\.dev|lovable\.app|replit\.app|onrender\.com|web\.app|bolt\.new)$/;
+// Facts that name another provider (and not this one) usually come from a page about connecting this app to that provider.
+const PROVIDERS = ["google", "microsoft", "apple", "amazon", "aws", "azure", "facebook", "meta", "slack", "github", "gitlab", "salesforce", "atlassian", "hubspot", "notion", "discord", "zoom", "dropbox", "twitter", "linkedin", "spotify", "shopify", "stripe", "okta", "auth0"];
+const PARENT: Record<string, string[]> = {
+  gmail: ["google"], youtube: ["google"], googledrive: ["google"], googlecalendar: ["google"], googlesheets: ["google"],
+  outlook: ["microsoft", "azure"], microsoftoutlook: ["microsoft", "azure"], microsoftteams: ["microsoft", "azure"], teams: ["microsoft", "azure"], onedrive: ["microsoft", "azure"], sharepoint: ["microsoft", "azure"],
+  jira: ["atlassian"], confluence: ["atlassian"], trello: ["atlassian"],
+  instagram: ["facebook", "meta"], whatsapp: ["facebook", "meta"], twitter: ["twitter"], x: ["twitter"],
+};
 
 const TOPICS: Topic[] = ["where", "step", "requirement", "review", "review_time", "test_mode", "scopes", "redirect", "cost", "gotcha"];
 const SIGNALS: Signal[] = [
   "review_required", "business_verification", "security_assessment", "partner_program", "paid_account",
   "test_user_cap", "test_token_expiry", "privacy_policy_required", "domain_verification", "https_redirect", "none",
 ];
+
+// Keyword backup for a signal the small model often mislabels.
+function fixSignal(claim: string, signal: Signal): Signal {
+  if (/\b(verified domain|verify (your |the )?domain|domain verification)\b/i.test(claim) && /\b(required|must|need)/i.test(claim))
+    return "domain_verification";
+  return signal;
+}
 
 export function slugify(s: string) {
   return s.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\.[a-z.]+(\/.*)?$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "app";
@@ -142,6 +167,7 @@ export async function* runPipeline(input: string): AsyncGenerator<PipelineEvent,
     for (const raw of list) {
       const h = { ...raw, url: canon(raw.url) };
       if (/youtube\.com|\.pdf$|linkedin\.com\/posts/.test(h.url)) continue;
+      if (GENERATED_HOSTS.test(hostOf(h.url))) continue;
       const cur = byUrl.get(h.url);
       if (cur) {
         cur.hits += 1;
@@ -182,6 +208,8 @@ export async function* runPipeline(input: string): AsyncGenerator<PipelineEvent,
   const facts: Fact[] = [];
   let dropped = 0;
   const system = `You extract facts about registering an OAuth app (developer app) with ${name} and getting it approved for real users. Use ONLY the page text given. Every fact needs a "quote" copied word for word from the page, 8 to 40 words, no paraphrase. Ignore facts unrelated to ${name}'s developer app setup, review, scopes, limits or redirect URIs.
+Only extract facts about apps registered on ${name}'s own developer platform. If the page explains how to set up OAuth with a different provider (for example configuring Google or Microsoft sign in inside ${name}), return {"facts":[]}.
+Set a signal only when the page says the step is required before other people can use the app. If the page says a step is not required, use signal none. If a review only applies to a marketplace, directory or store listing, or only to certain scopes, say so in the claim.
 Return JSON: {"facts":[{"topic":one of ${JSON.stringify(TOPICS)},"signal":one of ${JSON.stringify(SIGNALS)},"claim":"one plain sentence","quote":"exact text","days_min":number|null,"days_max":number|null}]}
 signal meanings: review_required = the provider must review or approve the app before public/production use; business_verification = verify a company/brand; security_assessment = third party security audit; partner_program = access only through a partner program or application; paid_account = needs a paid plan; test_user_cap = development/test mode limits who can sign in; test_token_expiry = tokens expire early in test mode; privacy_policy_required; domain_verification; https_redirect = redirect URI rules; none = anything else.
 days_min/days_max only for review_time facts that state a duration (convert weeks to days). At most 8 facts. If the page has nothing relevant return {"facts":[]}.`;
@@ -199,15 +227,32 @@ days_min/days_max only for review_time facts that state a duration (convert week
       return { s, facts: [] as RawFact[] };
     }
   });
+  const own = new Set<string>([
+    key,
+    ...name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1),
+    ...[...officialRoots].map((r) => r.split(".")[0]),
+    ...(composio.slug ? [composio.slug.toLowerCase()] : []),
+    ...(PARENT[key] ?? []),
+  ]);
+  const aboutOther = (claim: string) => {
+    const words = new Set(claim.toLowerCase().split(/[^a-z0-9]+/));
+    const named = PROVIDERS.filter((p) => words.has(p));
+    return named.length > 0 && !named.some((p) => own.has(p)) && ![...own].some((w) => words.has(w));
+  };
+  let offTopic = 0;
   for (const { s, facts: raw } of perPage) {
     for (const r of raw) {
       if (!r || typeof r.claim !== "string") continue;
+      if (aboutOther(r.claim)) {
+        offTopic++;
+        continue;
+      }
       const ok = typeof r.quote === "string" && quoteFound(r.quote, pageText.get(s.id)!);
       if (!ok) dropped++;
       const f: Fact = {
         id: `F${facts.length + 1}`,
         topic: (TOPICS.includes(r.topic as Topic) ? r.topic : "gotcha") as Topic,
-        signal: (SIGNALS.includes(r.signal as Signal) ? r.signal : "none") as Signal,
+        signal: fixSignal(r.claim, (SIGNALS.includes(r.signal as Signal) ? r.signal : "none") as Signal),
         claim: r.claim.slice(0, 300),
         quote: typeof r.quote === "string" ? r.quote.slice(0, 400) : undefined,
         sourceId: s.id,
@@ -233,7 +278,7 @@ days_min/days_max only for review_time facts that state a duration (convert week
     facts.push(f);
   }
   const verified = facts.filter((f) => f.evidence !== "uncertain").length;
-  yield { type: "log", message: `${verified} facts verified against page text, ${dropped} dropped to "uncertain" because the quote was not on the page.` };
+  yield { type: "log", message: `${verified} facts verified against page text, ${dropped} dropped to "uncertain" because the quote was not on the page.${offTopic ? ` ${offTopic} skipped because they were about a different provider.` : ""}` };
 
   // ---- score
   yield { type: "stage", stage: "score", message: "Scoring difficulty and time with fixed rules" };

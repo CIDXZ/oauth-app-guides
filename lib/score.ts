@@ -3,7 +3,37 @@ import type { Evidence, Fact, Level, Signal } from "./types";
 // Difficulty and time are decided by fixed rules over verified facts, not by the model,
 // so two runs on the same evidence give the same answer and every rating can be explained.
 // Signals count when they come from the provider's own docs, or from 2+ independent community sources.
-export function scoreGuide(facts: Fact[], officialIds: Set<string>) {
+// A claim that says a step is NOT required must never count as that step.
+const NEGATED = /(\bnot\s+(be\s+)?(required|needed|necessary)\b|\b(does|do|did)\s*(n't|not)\s+(need|require)|n't\s+(need|require)|\bno\s+(\w+\s+)?(review|approval|verification)\b)/i;
+// Reviews for an optional marketplace or directory listing do not gate a normal integration.
+const LISTING = /(marketplace|app directory|app store|appexchange|app gallery|integrations? directory|\blisting\b|\blisted\b)/i;
+// Approval that only applies to some scopes or features, kicks in once an app grows past a size threshold,
+// repeats after the first approval, or restores a suspended app is a caveat, not the typical path.
+const SCOPED = new RegExp(
+  [
+    /\b(certain|some|specific|select|particular|a few|special|privileged)\s+(\w+\s+)?(scopes?|permissions?|apis?|endpoints?|features?|intents?|products?)\b/.source,
+    /\breach(es|ing)?\s+[\d,.]+k?\b|\b[\d,.]+k?\s+or more\b|\bgrows?\s+(to|past|beyond)\b/.source,
+    /\b(reapply|reapplication|re-?verif|recertif|annual|annually|every year)\b/.source,
+    /\b(suspend|suspended|suspension|restore)\b/.source,
+  ].join("|"),
+  "i",
+);
+const GATES: Signal[] = ["review_required", "security_assessment", "business_verification", "domain_verification", "partner_program", "paid_account"];
+
+export function classify(f: Fact): "negated" | "listing" | "scoped" | "normal" {
+  if (!GATES.includes(f.signal)) return "normal";
+  if (NEGATED.test(f.claim)) return "negated";
+  if (LISTING.test(f.claim)) return "listing";
+  if (SCOPED.test(f.claim)) return "scoped";
+  return "normal";
+}
+
+export function scoreGuide(allFacts: Fact[], officialIds: Set<string>) {
+  const kind = new Map(allFacts.map((f) => [f.id, f.evidence === "tested" ? "normal" : classify(f)]));
+  const facts = allFacts.filter((f) => kind.get(f.id) === "normal");
+  const side = allFacts.filter((f) => f.evidence !== "uncertain" && (officialIds.has(f.sourceId ?? "") || f.evidence === "tested"));
+  const hasListing = side.some((f) => kind.get(f.id) === "listing");
+  const hasScoped = side.some((f) => kind.get(f.id) === "scoped");
   const verified = facts.filter((f) => f.evidence !== "uncertain");
   const communityCount = new Map<Signal, Set<string>>();
   for (const f of verified)
@@ -37,8 +67,10 @@ export function scoreGuide(facts: Fact[], officialIds: Set<string>) {
     if (has("paid_account")) why.push("A paid account or plan is needed.");
     if (has("domain_verification")) why.push("You must prove you own your domain.");
   } else {
-    why.push("No review, verification, or partner step was found in the sources. Self serve registration.");
+    why.push("Self serve registration. No source says the app needs a review or verification before your own users can connect.");
   }
+  if (hasScoped) why.push("Some scopes or features, or later stages (growing past a size threshold, yearly renewal, reinstatement), need extra approval. See the nuances.");
+  if (hasListing) why.push("An optional marketplace or directory listing has its own review. You do not need it to connect your own users.");
   if (has("test_user_cap") || has("test_token_expiry")) {
     why.push("You can build in test or development mode first, with limits, while approval is pending.");
   }
@@ -54,14 +86,23 @@ export function scoreGuide(facts: Fact[], officialIds: Set<string>) {
   const timed = verified.filter(
     (f) =>
       (f.daysMin != null || f.daysMax != null) &&
-      !/\b(every|annual|annually|recertif|reverif|renew|expire|valid for)/i.test(f.claim) &&
+      !/\b(every|annual|annually|recertif|reverif|renew|expire|valid for|reapp|to submit|deadline|from notification)/i.test(f.claim) &&
+      !LISTING.test(f.claim) &&
       (f.topic === "review_time" || ["review_required", "security_assessment", "business_verification"].includes(f.signal)),
   );
   const timedOfficial = timed.some((f) => officialIds.has(f.sourceId ?? ""));
+  const reviewish = has("review_required") || has("security_assessment") || has("business_verification") || has("partner_program");
   let approvalWait: string;
   let waitEvidence: Evidence;
   let basis: string;
-  if (timed.length) {
+  if (!reviewish) {
+    // nothing to wait for: durations in the sources belong to optional listings or later stage reviews
+    approvalWait = "none, usable right away";
+    waitEvidence = "sourced";
+    basis =
+      "No source says the app needs a review before your own users can connect." +
+      (hasListing || hasScoped ? " Review times in the sources apply to optional listings or later stage reviews, covered below." : "");
+  } else if (timed.length) {
     const mins = timed.map((f) => f.daysMin ?? f.daysMax!).filter((n) => n >= 0);
     const maxs = timed.map((f) => f.daysMax ?? f.daysMin!).filter((n) => n >= 0);
     const lo = Math.min(...mins);

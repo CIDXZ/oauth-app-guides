@@ -31,9 +31,9 @@
   },
   "time": {
     "handsOn": "30 to 90 minutes",
-    "approvalWait": "same day to 7 weeks",
+    "approvalWait": "none, usable right away",
     "waitEvidence": "sourced",
-    "basis": "From review times reported by developers (community sources), not the provider."
+    "basis": "No source says the app needs a review before your own users can connect."
   },
   "blockers": [
     {

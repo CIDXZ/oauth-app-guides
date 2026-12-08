@@ -43,13 +43,24 @@ function simplify(s: string) {
 
 export async function lookupToolkit(appName: string): Promise<ComposioInfo> {
   const empty: ComposioInfo = { found: false, managedOAuth: false, oauthSupported: false, authModes: [] };
-  const list = await get<{ items: { slug: string; name: string }[] }>(
-    `/toolkits?search=${encodeURIComponent(appName)}&limit=10`,
-  );
-  const target = simplify(appName);
-  const match =
-    list?.items.find((i) => simplify(i.name) === target || simplify(i.slug) === target) ??
-    list?.items.find((i) => simplify(i.name).startsWith(target));
+  const find = async (q: string, loose: boolean) => {
+    const list = await get<{ items: { slug: string; name: string }[] }>(`/toolkits?search=${encodeURIComponent(q)}&limit=10`);
+    const target = simplify(q);
+    return (
+      list?.items.find((i) => simplify(i.name) === target || simplify(i.slug) === target) ??
+      (loose ? list?.items.find((i) => simplify(i.name).startsWith(target)) : undefined)
+    );
+  };
+  let match = await find(appName, true);
+  // "Microsoft Outlook" is listed as "Outlook": try single words, product name (last word) first, exact matches only
+  if (!match) {
+    const words = appName.split(/\s+/).filter((w) => w.length > 2);
+    if (words.length > 1)
+      for (const w of words.reverse()) {
+        match = await find(w, false);
+        if (match) break;
+      }
+  }
   if (!match) return empty;
   const d = await get<ToolkitDetail>(`/toolkits/${match.slug}`);
   if (!d) return empty;
