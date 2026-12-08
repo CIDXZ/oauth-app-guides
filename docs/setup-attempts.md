@@ -29,7 +29,21 @@ What this changed in the guide: the agent rated Slack Hard because one blog said
 
 What this changed in the guide: confirmed Hard for Gmail (restricted scope), added the lifetime user cap, the logo trap, the one time secret, and corrected a draft that read Google's 12 month re-assessment interval as a 12 month wait.
 
+## GitHub (personal account)
+
+| Step | What happened |
+|---|---|
+| Register | Settings, Developer settings, OAuth Apps, New OAuth app. The form asks for a name, homepage URL, optional description and redirect URIs ("You may add up to 10 redirect URIs"), with options for wildcard matching, Device Flow and "Expire user access tokens", which was already ticked. Registering took about 10 seconds, and the Client ID was shown at once. |
+| Secret | No secret exists until you click "Generate a new client secret". It is shown once ("You won't be able to see it again"). |
+| Scopes | The app has no scope setting. Scopes come from the authorize request. |
+| Token expiry | Optional features: "Access tokens will expire after 8 hours. A refresh token will be provided", with an Opt-out button. |
+| Composio | Created a custom auth config through Composio's API with the client ID and secret, then a connection link. Composio redirected to GitHub with PKCE (S256) and the scopes repo, user, gist, notifications, project, workflow, codespace. |
+| Consent | GitHub showed "Not owned or operated by GitHub", "Created less than a day ago" and "Fewer than 10 GitHub users", and a Request button for each organization. The Authorize button stayed disabled until it was scrolled into view. |
+| Result | Composio's page said "Successfully connected". The account was ACTIVE with expires_in 28800 and a refresh token, and GITHUB_GET_THE_AUTHENTICATED_USER returned the right login. |
+| Cleanup | Deleted the connection, the auth config and the GitHub app, which invalidates its tokens. |
+
+What this changed in the guide: confirmed Easy with a tested, working Composio connection. It also removed the draft's "define scopes in the app" and "deploy to production" steps, which do not exist on GitHub, and showed that expiring tokens are already the default ahead of the January 2027 deadline.
+
 ## Not tested
 
-- GitHub: the account was not signed in in the test browser, so GitHub's guide is sourced only.
 - LinkedIn, Spotify, X: hand checked against official docs, not attempted. Spotify development mode now needs a Premium owner account and X charges per API call, so both would have needed paid accounts.

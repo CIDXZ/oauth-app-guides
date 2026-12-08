@@ -4,7 +4,7 @@
   "input": "GitHub",
   "mode": "library",
   "generatedAt": "2026-12-08T12:00:00.000Z",
-  "summary": "Register a GitHub OAuth app, configure exact HTTPS redirect URIs, and obtain a client ID/secret. No review step, so the app works immediately once the redirects and scopes are correct.",
+  "summary": "GitHub OAuth apps are fully self serve. We registered one, connected it to Composio and made a real API call in about 5 minutes with no review. Scopes are chosen in the authorize request (Composio's defaults include full private repo access), new apps issue 8 hour tokens with refresh tokens, and an organization's data stays hidden until one of its owners approves your app.",
   "composio": {
     "found": true,
     "slug": "github",
@@ -40,131 +40,125 @@
   "difficulty": {
     "level": "Easy",
     "why": [
-      "No review, verification, or partner step was found in the sources. Self serve registration."
+      "Self serve registration with credentials in under a minute (tested).",
+      "A working Composio connection in about 5 minutes with no review (tested).",
+      "Org data may need an org owner's approval."
     ]
   },
   "time": {
-    "handsOn": "10 to 20 minutes",
-    "approvalWait": "none, usable right away",
-    "waitEvidence": "sourced",
-    "basis": "No source mentions a review step."
+    "handsOn": "5 to 10 minutes",
+    "approvalWait": "none",
+    "waitEvidence": "tested",
+    "basis": "Tested: app, secret and a working Composio connection in about 5 minutes with no review. An organization owner's approval, if needed, depends on that owner."
   },
   "blockers": [
     {
-      "text": "Redirect URI must be HTTPS and exactly match a registered callback URL",
+      "text": "The redirect URI in the request must match a registered callback URL.",
       "factIds": [
-        "F1",
         "F5",
-        "F14"
+        "F14",
+        "T5"
       ],
-      "evidence": "sourced"
+      "evidence": "tested"
     },
     {
-      "text": "Mismatched redirect_uri will cause an error redirect",
+      "text": "Organizations that restrict OAuth apps hide their data until an owner approves your app.",
       "factIds": [
-        "F18"
+        "H2",
+        "T6"
       ],
-      "evidence": "uncertain"
+      "evidence": "tested"
     },
     {
-      "text": "Missing required scopes will limit token permissions to public read only",
+      "text": "Without the right scopes in the auth config, the token can only read public data.",
       "factIds": [
-        "F7"
+        "F7",
+        "T3"
       ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "If the OAuth app is suspended, redirects return an error",
-      "factIds": [
-        "F10"
-      ],
-      "evidence": "uncertain"
+      "evidence": "tested"
     }
   ],
   "steps": [
     {
-      "text": "Log in to GitHub and enable 2FA if required",
-      "detail": "You must use your own credentials to access the account settings.",
+      "text": "Open Settings, Developer settings, OAuth Apps, New OAuth app",
+      "detail": "Register it under an organization instead if a team should own it.",
       "who": "you",
       "factIds": [
-        "F4"
+        "T1",
+        "H4"
       ],
-      "evidence": "sourced"
+      "evidence": "tested"
     },
     {
-      "text": "Navigate to Settings → Developer settings → OAuth Apps",
-      "detail": "Both the agent can locate the page and you confirm the navigation.",
-      "who": "both",
-      "factIds": [
-        "F12"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Create a new OAuth App",
-      "detail": "Fill in the app name, homepage URL, and an HTTPS Authorization callback URL.",
-      "who": "you",
-      "factIds": [
-        "F4",
-        "F1"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Add Composio’s callback URL to allowed redirects",
-      "detail": "Enter https://backend.composio.dev/api/v1/auth-apps/add as an additional redirect URI.",
-      "who": "you",
-      "factIds": [
-        "F19"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Save the app to receive a Client ID and Client Secret",
-      "detail": "These credentials are shown once and must be stored securely.",
-      "who": "you",
-      "factIds": [
-        "F13"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Define the required scopes as a space‑delimited list",
-      "detail": "E.g., \"repo\" for read/write repository access; if omitted the token only has public read access.",
-      "who": "you",
-      "factIds": [
-        "F3",
-        "F7",
-        "F8"
-      ],
-      "evidence": "sourced"
-    },
-    {
-      "text": "Test the OAuth flow with the agent",
-      "detail": "The agent initiates authorization, receives the redirect, and exchanges the code for a token.",
+      "text": "Fill in the name, homepage URL and Composio's redirect URL",
+      "detail": "https://backend.composio.dev/api/v1/auth-apps/add. You can add up to 10 redirect URLs. Leave wildcard matching off.",
       "who": "agent",
       "factIds": [
-        "F2",
-        "F5",
-        "F15"
+        "T1",
+        "H1",
+        "F19",
+        "F5"
       ],
-      "evidence": "sourced"
+      "evidence": "tested"
     },
     {
-      "text": "Verify the token works for the intended API calls",
-      "detail": "Make a simple API request (e.g., list repositories) to confirm permissions.",
+      "text": "Register the app and copy the Client ID",
+      "detail": "It appears immediately, with no review.",
+      "who": "you",
+      "factIds": [
+        "T1"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Generate a client secret and copy it right away",
+      "detail": "GitHub shows it only once.",
+      "who": "you",
+      "factIds": [
+        "T2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Leave token expiry on",
+      "detail": "Tokens last 8 hours and Composio refreshes them. Expiring tokens become mandatory for new apps on 5 January 2027.",
+      "who": "you",
+      "factIds": [
+        "T4",
+        "H3"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Create a Composio auth config with the ID and secret",
+      "detail": "Choose the scopes here. GitHub has no scope setting on the app, and Composio's defaults include full private repo access.",
       "who": "agent",
       "factIds": [
+        "T3",
+        "T5",
         "F8"
       ],
-      "evidence": "sourced"
+      "evidence": "tested"
     },
     {
-      "text": "Deploy the app to production",
-      "detail": "Once the test succeeds, use the same client ID/secret in your live environment.",
+      "text": "Approve the connection in the browser",
+      "detail": "Scroll to the Authorize button. Request access for any organization whose repositories the agent needs.",
       "who": "you",
-      "factIds": [],
-      "evidence": "uncertain"
+      "factIds": [
+        "T6",
+        "T7",
+        "H2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "Check the connection with a test call",
+      "detail": "For example, fetch the authenticated user through Composio.",
+      "who": "agent",
+      "factIds": [
+        "T5"
+      ],
+      "evidence": "tested"
     }
   ],
   "nuances": [
@@ -195,6 +189,41 @@
         "H4"
       ],
       "evidence": "sourced"
+    },
+    {
+      "text": "The client secret is not created with the app. You click \"Generate a new client secret\" on the app page, and it is shown only once.",
+      "factIds": [
+        "T2"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "The app settings have no scope list. Scopes come from the authorize request, so they are chosen in Composio. Composio's default GitHub request was repo, user, gist, notifications, project, workflow and codespace, which includes full access to private repositories.",
+      "factIds": [
+        "T3"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "\"Expire user access tokens\" is ticked by default on new apps. Our token expired after 8 hours (expires_in 28800) and came with a refresh token, which Composio stored. You can opt out under Optional features.",
+      "factIds": [
+        "T4"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "The consent screen warns users that the app is \"Not owned or operated by GitHub\", was \"Created less than a day ago\" and has \"Fewer than 10 GitHub users\". It also lists each organization with a Request button, so org data stays hidden until an org owner approves.",
+      "factIds": [
+        "T6"
+      ],
+      "evidence": "tested"
+    },
+    {
+      "text": "The Authorize button stays disabled until it has been scrolled into view, as protection against clickjacking. A browser agent approving on the user's behalf has to scroll first, and the user should normally click it themselves.",
+      "factIds": [
+        "T7"
+      ],
+      "evidence": "tested"
     },
     {
       "text": "Redirect URI host, port, and path must exactly match the registered callback; path can be a subdirectory",
@@ -474,9 +503,78 @@
       "sourceId": "H1",
       "evidence": "sourced",
       "note": "Added in the hand check."
+    },
+    {
+      "id": "T1",
+      "topic": "step",
+      "signal": "none",
+      "claim": "Registering the app took under a minute: name, homepage URL, optional description and redirect URIs. The Client ID appeared as soon as the app was saved, with no review.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T2",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "The client secret is not created with the app. You click \"Generate a new client secret\" on the app page, and it is shown only once.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T3",
+      "topic": "scopes",
+      "signal": "none",
+      "claim": "The app settings have no scope list. Scopes come from the authorize request, so they are chosen in Composio. Composio's default GitHub request was repo, user, gist, notifications, project, workflow and codespace, which includes full access to private repositories.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T4",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "\"Expire user access tokens\" is ticked by default on new apps. Our token expired after 8 hours (expires_in 28800) and came with a refresh token, which Composio stored. You can opt out under Optional features.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T5",
+      "topic": "redirect",
+      "signal": "none",
+      "claim": "With Composio's redirect URL registered, the full flow worked: Composio built the authorize link (with PKCE), we approved it, the connection became ACTIVE, and a test call through Composio returned the right GitHub user.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T6",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "The consent screen warns users that the app is \"Not owned or operated by GitHub\", was \"Created less than a day ago\" and has \"Fewer than 10 GitHub users\". It also lists each organization with a Request button, so org data stays hidden until an org owner approves.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
+    },
+    {
+      "id": "T7",
+      "topic": "gotcha",
+      "signal": "none",
+      "claim": "The Authorize button stays disabled until it has been scrolled into view, as protection against clickjacking. A browser agent approving on the user's behalf has to scroll first, and the user should normally click it themselves.",
+      "sourceId": "TEST",
+      "evidence": "tested",
+      "note": "Seen in our own setup attempt."
     }
   ],
   "sources": [
+    {
+      "id": "TEST",
+      "url": "https://github.com/CIDXZ/oauth-app-guides/blob/main/docs/setup-attempts.md",
+      "title": "Our setup attempt, 8 Dec 2026 (notes)",
+      "official": true
+    },
     {
       "id": "S1",
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -553,16 +651,20 @@
   },
   "checks": [
     {
-      "evidence": "sourced",
-      "note": "Hand checked against GitHub Docs on 8 Dec 2026. Confirmed: no approval step in registration, 100 apps per owner, org owners can restrict access."
+      "evidence": "tested",
+      "note": "Created a test OAuth app on 8 Dec 2026, connected it to Composio as a custom auth config, authorized it, made a test API call through Composio, then deleted the app, the auth config and the connection. About 5 minutes in total."
+    },
+    {
+      "evidence": "tested",
+      "note": "Corrected: the agent's draft had a step to define scopes in the app. GitHub OAuth apps have no scope setting; scopes are set in the authorize request, which Composio builds. The draft's final step, deploying the app to production, does not exist on GitHub either: the app works as soon as it is saved."
+    },
+    {
+      "evidence": "tested",
+      "note": "Updated: the docs say expiring tokens become mandatory on 5 January 2027. In our test they were already on by default, with 8 hour tokens and a refresh token."
     },
     {
       "evidence": "sourced",
-      "note": "Corrected: a source implied a single callback URL. GitHub now allows up to 10. Added the January 2027 expiring token change, which the agent did not find."
-    },
-    {
-      "evidence": "uncertain",
-      "note": "Not tested: the GitHub account was not signed in in our test browser, so this guide has no tested steps."
+      "note": "Hand checked against GitHub Docs on 8 Dec 2026. Confirmed: no approval step in registration, up to 10 callback URLs, 100 apps per owner, and org owners can restrict access."
     }
   ]
 }

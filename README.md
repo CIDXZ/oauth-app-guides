@@ -11,7 +11,7 @@ A developer building an agent types an app name or website and gets a shareable 
 5. **The steps**, each marked "Agent can do", "You do", or "Agent prepares, you confirm".
 6. **Evidence on every claim**: Tested (we did it in a real setup attempt), Sourced (a quote supporting it was found word for word on the linked page), or Uncertain.
 
-The library has six guides chosen for different setup challenges: GitHub (easy, no review), Slack (easy, tested; review only for an optional Marketplace listing), Gmail (hard, tested; restricted scopes and a security assessment), X (paid per API call), Spotify (gated to registered businesses with 250k users), LinkedIn (gated by partner approval).
+The library has six guides chosen for different setup challenges: GitHub (easy, tested end to end with Composio), Slack (easy, tested; review only for an optional Marketplace listing), Gmail (hard, tested; restricted scopes and a security assessment), X (paid per API call), Spotify (gated to registered businesses with 250k users), LinkedIn (gated by partner approval).
 
 ## How the agent works
 
@@ -31,7 +31,7 @@ Every stage streams to the page, so you can watch the agent work. A guide takes 
 
 ## How the guidance was checked
 
-- **Setup attempts** ([docs/setup-attempts.md](docs/setup-attempts.md)): created a real Slack app and a real Google Cloud OAuth client with a restricted Gmail scope, using browser automation on my own accounts, left in test mode.
+- **Setup attempts** ([docs/setup-attempts.md](docs/setup-attempts.md)): created a real GitHub OAuth app and connected it to Composio end to end (authorized, then made a test API call), a real Slack app, and a real Google Cloud OAuth client with a restricted Gmail scope. All were done with browser automation on my own accounts and left in test mode. The GitHub app has already been deleted.
 - **Hand checks**: every library guide's key claims were checked against the provider's official pages. The results are on each guide under "What we checked by hand".
 - The library is built by `scripts/build-library.mts`: agent draft, plus tested facts, plus hand checked facts, plus corrections.
 
@@ -45,9 +45,10 @@ Every stage streams to the page, so you can watch the agent work. A guide takes 
 | Gmail | Approval wait up to 12 months | 12 months is Google's yearly re-assessment interval, not a wait. Scoring now ignores renewal intervals | Review of draft |
 | Gmail | (not found) | Test user cap of 100 is counted over the app's lifetime; uploading a logo forces verification; client secret is shown only once | Setup attempt |
 | GitHub | One callback URL | Up to 10. Also, new apps get only expiring tokens from 5 Jan 2027 | Official docs |
+| GitHub | Define scopes in the app, then deploy it to production | The app has no scope setting (Composio sets scopes in the authorize request) and no production step. Expiring 8 hour tokens are already the default | Setup attempt |
 | Spotify | 5 or 25 user cap (sources disagreed) | 5 users; 25 is the Client ID limit. Since May 2025 only registered businesses with 250k+ monthly users can go live | Official docs |
 | X | Easy, approval within hours | Pay per API call with no free tier. Raised to Medium | Official docs |
-| Composio | Callback `/api/v1/auth-apps/add` | Composio's white labeling page recommends `/api/v3/toolkits/auth/callback` and calls the v1 path legacy but supported. Guides show what Composio's API returns for each toolkit | Docs comparison |
+| Composio | Callback `/api/v1/auth-apps/add` | Composio's white labeling page recommends `/api/v3/toolkits/auth/callback` and calls the v1 path legacy but supported. Guides show what Composio's API returns for each toolkit. Our GitHub test used the v1 path and connected fine | Docs comparison |
 
 Early runs also counted third party sites as "official" (twitterapi.io, a user's GitHub repo, X's community forum). Official now means the provider's own domain or docs domain, and never forum or user content paths.
 
