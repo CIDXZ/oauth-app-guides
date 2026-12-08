@@ -33,6 +33,7 @@ Every stage streams to the page, so you can watch the agent work. A guide takes 
 
 - **Setup attempts** ([docs/setup-attempts.md](docs/setup-attempts.md)): created a real GitHub OAuth app and connected it to Composio end to end (authorized, then made a test API call), a real Slack app, and a real Google Cloud OAuth client with a restricted Gmail scope. All were done with browser automation on my own accounts and left in test mode. The GitHub app has already been deleted.
 - **Hand checks**: every library guide's key claims were checked against the provider's official pages. The results are on each guide under "What we checked by hand".
+- **Spot check of live guides**: ran the live agent twice on six apps reviewers are likely to try (Notion, HubSpot, Salesforce, Discord, Jira, Microsoft Outlook) and checked every rating against the facts behind it. This found five general scoring bugs, listed below. After the fixes, both runs give the same ratings even though they read different pages: Notion, Salesforce, Discord, Jira and Outlook Easy, and HubSpot Medium (domain verification). `scripts/rescore.mts` re-applies the rules to saved guides, so rule changes can be compared on the same evidence.
 - The library is built by `scripts/build-library.mts`: agent draft, plus tested facts, plus hand checked facts, plus corrections.
 
 ### What I learned and corrected
@@ -49,6 +50,17 @@ Every stage streams to the page, so you can watch the agent work. A guide takes 
 | Spotify | 5 or 25 user cap (sources disagreed) | 5 users; 25 is the Client ID limit. Since May 2025 only registered businesses with 250k+ monthly users can go live | Official docs |
 | X | Easy, approval within hours | Pay per API call with no free tier. Raised to Medium | Official docs |
 | Composio | Callback `/api/v1/auth-apps/add` | Composio's white labeling page recommends `/api/v3/toolkits/auth/callback` and calls the v1 path legacy but supported. Guides show what Composio's API returns for each toolkit. Our GitHub test used the v1 path and connected fine | Docs comparison |
+
+Rule fixes from the live spot check:
+
+| Bug | Example | Fix |
+|---|---|---|
+| A sentence saying a step is not required counted as that step | Notion: "Marketplace submission or review is not required" made Notion Medium | Negated claims never count |
+| Optional listing reviews counted as required | HubSpot Marketplace and Discord App Directory reviews made them Hard and Gated | Listing reviews are shown as optional and do not change the rating or the wait |
+| Approvals that only apply to special scopes, large apps, yearly renewal or suspended apps counted as the normal path | Discord "certain scopes", "apps with 10,000 or more users"; Salesforce "to restore a suspended app" | Shown as caveats, not the rating |
+| Facts about a different provider | Jira: a page about connecting Jira to Google gave "Google verification, may have to pay" | Extraction skips pages about other providers, and facts naming only another provider are dropped |
+| Other AI generated guides used as sources | Two `*.vercel.app` guide sites were cited for Notion | App hosting domains are excluded from search results |
+| Composio lookup missed renamed toolkits | "Microsoft Outlook" is `outlook` in Composio | Falls back to single words, exact matches only |
 
 Early runs also counted third party sites as "official" (twitterapi.io, a user's GitHub repo, X's community forum). Official now means the provider's own domain or docs domain, and never forum or user content paths.
 

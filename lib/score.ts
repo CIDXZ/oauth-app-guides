@@ -14,15 +14,20 @@ const SCOPED = new RegExp(
     /\b(certain|some|specific|select|particular|a few|special|privileged)\s+(\w+\s+)?(scopes?|permissions?|apis?|endpoints?|features?|intents?|products?)\b/.source,
     /\breach(es|ing)?\s+[\d,.]+k?\b|\b[\d,.]+k?\s+or more\b|\bgrows?\s+(to|past|beyond)\b/.source,
     /\b(reapply|reapplication|re-?verif|recertif|annual|annually|every year)\b/.source,
-    /\b(suspend|suspended|suspension|restore)\b/.source,
+    /\b(suspend|suspended|suspension|restore|reinstate|incident|breach)\b/.source,
   ].join("|"),
   "i",
 );
+// Accepting terms or a policy is a click, not a review.
+const AGREEMENT = /\b(sign|accept|agree to|agree with)\b[^.]{0,40}\b(policy|terms|agreement|aup)\b/i;
 const GATES: Signal[] = ["review_required", "security_assessment", "business_verification", "domain_verification", "partner_program", "paid_account"];
 
 export function classify(f: Fact): "negated" | "listing" | "scoped" | "normal" {
   if (!GATES.includes(f.signal)) return "normal";
   if (NEGATED.test(f.claim)) return "negated";
+  if (f.signal === "review_required" && AGREEMENT.test(f.claim) && !/\breview/i.test(f.claim)) return "negated";
+  // a redirect rule that mentions a domain is not domain ownership verification
+  if (f.signal === "domain_verification" && !/(verif|txt record|dns|ownership)/i.test(f.claim)) return "negated";
   if (LISTING.test(f.claim)) return "listing";
   if (SCOPED.test(f.claim)) return "scoped";
   return "normal";
