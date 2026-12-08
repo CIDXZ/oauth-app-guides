@@ -103,6 +103,14 @@ export default function GuideView({ g }: { g: Guide }) {
             {" · "}
             {tested} tested, {sourced} sourced, {uncertain} uncertain facts
           </p>
+          {g.libraryVersion && (
+            <p className="mt-1 text-sm text-zinc-600">
+              A version checked by hand and with a real setup attempt is in the library:{" "}
+              <a href={`/g/${g.libraryVersion}`} className="underline hover:text-zinc-900">
+                /g/{g.libraryVersion}
+              </a>
+            </p>
+          )}
         </div>
       </header>
 

@@ -1,5 +1,5 @@
 import { runPipeline } from "@/lib/pipeline";
-import { saveLiveGuide } from "@/lib/store";
+import { libraryGuide, saveLiveGuide } from "@/lib/store";
 
 export const maxDuration = 300;
 
@@ -26,6 +26,11 @@ export async function POST(req: Request) {
       try {
         for await (const ev of runPipeline(text)) {
           if (ev.type === "done") {
+            // /g/{slug} serves the library first, so a live run of a library app needs its own link
+            if (libraryGuide(ev.guide.slug)) {
+              ev.guide.libraryVersion = ev.guide.slug;
+              ev.guide.slug = `${ev.guide.slug}-live`;
+            }
             await saveLiveGuide(ev.guide).catch((e) => send({ type: "log", message: `Could not save share link: ${e.message}` }));
           }
           send(ev);

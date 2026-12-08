@@ -27,7 +27,7 @@ export async function saveLiveGuide(g: Guide): Promise<void> {
 }
 
 export async function loadLiveGuide(slug: string): Promise<Guide | null> {
-  if (!/^[a-z0-9-]{1,40}$/.test(slug)) return null;
+  if (!/^[a-z0-9-]{1,48}$/.test(slug)) return null;
   try {
     if (hasBlob()) {
       const r = await get(`guides/${slug}.json`, { access: "private", useCache: false });

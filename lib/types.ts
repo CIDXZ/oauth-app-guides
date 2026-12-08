@@ -73,6 +73,7 @@ export interface Guide {
   appName: string;
   input: string;
   mode: "library" | "live";
+  libraryVersion?: string;
   generatedAt: string;
   summary: string;
   composio: ComposioInfo;

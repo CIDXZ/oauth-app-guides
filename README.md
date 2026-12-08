@@ -27,7 +27,7 @@ The research agent is a fixed pipeline run by code, not a free roaming agent. A 
 | Score | Fixed rules turn verified signals into difficulty and time. Community sources only count if two agree | no |
 | Write | One larger model call writes the guide only from the fact list, citing fact ids. If most steps cite nothing, it retries on another model | yes, large |
 
-Every stage streams to the page, so you can watch the agent work. A guide takes about 10 to 30 seconds. Guides are saved and get a share link (`/g/<app>`), and can be copied as Markdown.
+Every stage streams to the page, so you can watch the agent work. A guide takes about 10 to 30 seconds. Guides are saved and get a share link (`/g/<app>`), and can be copied as Markdown. A live run of an app that is already in the library is saved as `/g/<app>-live` and links to the checked version.
 
 ## How the guidance was checked
 
@@ -80,7 +80,7 @@ Early runs also counted third party sites as "official" (twitterapi.io, a user's
 - Quote checking proves a sentence is on the page, not that the model read it correctly. Signals from a single community source do not change the rating.
 - Review times are rarely published by providers. When no source gives one, the guide says it is an estimate and marks it Uncertain.
 - The agent researches and plans the setup; it does not log into your provider account. The Slack and Google attempts show where an agent with a browser could take over (creating the app, redirect URIs, scopes) and where you must (login, 2FA, legal agreement, business details, submitting for review).
-- Free tiers: Tavily 1,000 credits a month (about 6 per guide), Groq 1,000 requests a day per model. A simple per IP cooldown protects them.
+- Free tiers: Tavily 1,000 credits a month (about 8 per guide), Groq 1,000 requests a day per model. A simple per IP cooldown protects them.
 
 ## Run it locally
 

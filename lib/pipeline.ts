@@ -384,7 +384,7 @@ ${factList}`,
     facts,
     sources,
     stats: {
-      searches: queries.length,
+      searches: queries.length + 1,
       pagesRead: pages.length,
       llmCalls,
       seconds: Math.round((Date.now() - t0) / 1000),
