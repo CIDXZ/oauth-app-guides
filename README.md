@@ -76,7 +76,7 @@ Early runs also counted third party sites as "official" (twitterapi.io, a user's
 ## Limitations
 
 - Only GitHub, Slack and Google were set up for real, and LinkedIn up to the save button. Spotify and X would need paid accounts, and LinkedIn's gated products need a business case.
-- Live guides depend on what search finds. Two runs can read different pages and give slightly different facts. Library guides are the checked versions.
+- Live guides depend on what search finds. Two runs can read different pages and give slightly different facts. Library guides are the checked versions. Example: a live run for Slack still rates it Medium, because Slack's Marketplace review guide gives review times in sentences that never say "Marketplace", so the rules cannot tell the review is optional. The tested library guide (Easy) is linked from that page.
 - Quote checking proves a sentence is on the page, not that the model read it correctly. Signals from a single community source do not change the rating.
 - Review times are rarely published by providers. When no source gives one, the guide says it is an estimate and marks it Uncertain.
 - The agent researches and plans the setup; it does not log into your provider account. The Slack and Google attempts show where an agent with a browser could take over (creating the app, redirect URIs, scopes) and where you must (login, 2FA, legal agreement, business details, submitting for review).
