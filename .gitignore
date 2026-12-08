@@ -45,3 +45,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# written by next dev for coding agents
+AGENTS.md
